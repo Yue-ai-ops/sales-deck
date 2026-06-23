@@ -6,780 +6,491 @@
 <title>AI陪跑 · 20天客户交付清单</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@200;300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    --bg: #0a0a0f;
-    --bg-2: #1a1033;
-    --bg-3: #0d1b2a;
-    --gold: #c9a96e;
-    --gold-soft: rgba(201, 169, 110, 0.6);
-    --gold-faint: rgba(201, 169, 110, 0.15);
-    --text: #e8e6e1;
-    --text-muted: #8a8780;
-    --text-dim: #5a5854;
-    --line: rgba(255, 255, 255, 0.06);
+  :root{
+    --bg:#0a0a0f;
+    --surface:rgba(255,255,255,0.04);
+    --surface-hover:rgba(255,255,255,0.08);
+    --border:rgba(255,255,255,0.08);
+    --border-hover:rgba(255,255,255,0.15);
+    --text:rgba(255,255,255,0.7);
+    --text-strong:rgba(255,255,255,0.92);
+    --text-muted:rgba(255,255,255,0.4);
+    --accent:#6366f1;
+    --accent-soft:rgba(99,102,241,0.15);
+    --green:#22c55e;
+    --radius:20px;
   }
 
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Noto Sans SC', sans-serif;
-    font-weight: 300;
-    line-height: 1.8;
-    overflow-x: hidden;
-    position: relative;
-    min-height: 100vh;
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter','Noto Sans SC',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+    line-height:1.7;
+    font-weight:400;
   }
 
-  /* 极淡的渐变背景层 */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
+  /* 背景：极淡的渐变光晕 */
+  .bg-glow{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
     background:
-      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(26, 16, 51, 0.7), transparent 60%),
-      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(13, 27, 42, 0.6), transparent 60%),
-      linear-gradient(180deg, #0a0a0f 0%, #0d0a18 50%, #0a0a0f 100%);
-    z-index: -2;
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(99,102,241,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(139,92,246,0.06) 0%, transparent 60%);
   }
 
-  /* 微妙的网格线 */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(201, 169, 110, 0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(201, 169, 110, 0.025) 1px, transparent 1px);
-    background-size: 80px 80px;
-    z-index: -1;
-    mask-image: radial-gradient(ellipse 100% 80% at 50% 30%, black 30%, transparent 80%);
-    -webkit-mask-image: radial-gradient(ellipse 100% 80% at 50% 30%, black 30%, transparent 80%);
+  .wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  /* 导航 */
+  nav{position:sticky;top:20px;z-index:50;margin:20px auto 0;max-width:1080px;padding:0 28px;}
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 28px;
+    background:rgba(10,10,15,0.8);
+    backdrop-filter:blur(40px) saturate(150%);
+    -webkit-backdrop-filter:blur(40px) saturate(150%);
+    border:1px solid var(--border);
+    border-radius:16px;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:var(--text-strong);}
+  .logo-icon{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#8b5cf6);}
+  .nav-links{display:flex;gap:4px;}
+  .nav-links a{
+    text-decoration:none;color:var(--text-muted);font-size:13px;
+    padding:8px 14px;border-radius:10px;transition:all .25s;font-weight:500;
+  }
+  .nav-links a:hover{color:var(--text-strong);background:var(--surface);}
+  .nav-cta{
+    background:var(--accent)!important;color:#fff!important;
+    font-weight:600;box-shadow:0 4px 16px rgba(99,102,241,0.3);
   }
 
-  /* 极淡的几何纹理点 */
-  .grain {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    opacity: 0.4;
-    pointer-events: none;
-    background-image: radial-gradient(rgba(201, 169, 110, 0.04) 1px, transparent 1px);
-    background-size: 24px 24px;
+  /* Hero */
+  .hero{padding:100px 0 80px;text-align:center;}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 16px;background:var(--accent-soft);border:1px solid rgba(99,102,241,0.2);
+    border-radius:100px;font-size:12px;font-weight:600;color:var(--accent);
+    letter-spacing:0.05em;text-transform:uppercase;margin-bottom:28px;
+  }
+  .hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.4;}}
+  .hero h1{
+    font-size:clamp(40px,7vw,72px);font-weight:300;line-height:1.08;
+    letter-spacing:-0.03em;color:var(--text-strong);margin-bottom:20px;
+  }
+  .hero h1 strong{font-weight:700;}
+  .hero p.sub{font-size:18px;color:var(--text-muted);max-width:520px;margin:0 auto;}
+
+  /* Section */
+  .section{padding:80px 0;}
+  .section-label{
+    font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:12px;
+  }
+  .section h2{
+    font-size:clamp(28px,4vw,44px);font-weight:300;line-height:1.15;
+    letter-spacing:-0.02em;color:var(--text-strong);margin-bottom:48px;
+  }
+  .section h2 strong{font-weight:700;}
+
+  /* 网格卡片 */
+  .grid{display:grid;gap:20px;}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-4{grid-template-columns:repeat(4,1fr);}
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:28px;
+    transition:all .3s ease;
+  }
+  .card:hover{
+    background:var(--surface-hover);
+    border-color:var(--border-hover);
+    transform:translateY(-2px);
+  }
+  .card-icon{
+    width:44px;height:44px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;margin-bottom:20px;
+    background:var(--accent-soft);
+  }
+  .card h3{font-size:17px;font-weight:600;color:var(--text-strong);margin-bottom:8px;}
+  .card p{font-size:14px;color:var(--text-muted);line-height:1.6;}
+  .card .tag{
+    display:inline-block;padding:4px 10px;border-radius:6px;
+    font-size:11px;font-weight:600;margin-top:12px;
+    background:var(--accent-soft);color:var(--accent);
   }
 
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 40px;
+  /* 时间线 */
+  .timeline{display:flex;flex-direction:column;gap:0;}
+  .timeline-item{
+    display:grid;grid-template-columns:80px 1fr;gap:24px;
+    padding:32px 0;border-bottom:1px solid var(--border);
+  }
+  .timeline-item:last-child{border-bottom:none;}
+  .timeline-day{
+    font-size:32px;font-weight:700;color:var(--accent);
+    font-variant-numeric:tabular-nums;
+  }
+  .timeline-content h3{font-size:18px;font-weight:600;color:var(--text-strong);margin-bottom:6px;}
+  .timeline-content p{font-size:14px;color:var(--text-muted);}
+  .timeline-tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+  .timeline-tags span{
+    padding:4px 10px;border-radius:6px;font-size:11px;font-weight:500;
+    background:var(--surface);color:var(--text);border:1px solid var(--border);
   }
 
-  /* ===== Header / Hero ===== */
-  header {
-    padding: 140px 0 100px;
-    text-align: center;
-    position: relative;
+  /* 验证清单 */
+  .checklist{display:flex;flex-direction:column;gap:14px;}
+  .check-item{
+    display:flex;align-items:flex-start;gap:14px;
+    padding:18px 20px;background:var(--surface);border:1px solid var(--border);
+    border-radius:14px;transition:all .25s;
+  }
+  .check-item:hover{border-color:var(--border-hover);background:var(--surface-hover);}
+  .check-icon{
+    width:28px;height:28px;border-radius:8px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(34,197,94,0.15);color:var(--green);font-size:14px;font-weight:700;
+  }
+  .check-text h4{font-size:15px;font-weight:600;color:var(--text-strong);margin-bottom:2px;}
+  .check-text p{font-size:13px;color:var(--text-muted);}
+
+  /* 定价 */
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .price-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);padding:32px;text-align:center;transition:all .3s;
+  }
+  .price-card:hover{border-color:var(--border-hover);transform:translateY(-3px);}
+  .price-card.featured{
+    border-color:var(--accent);
+    background:linear-gradient(180deg,rgba(99,102,241,0.08) 0%,var(--surface) 100%);
+    position:relative;
+  }
+  .price-card.featured::before{
+    content:'推荐';position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    padding:4px 14px;background:var(--accent);color:#fff;font-size:11px;
+    font-weight:700;border-radius:100px;letter-spacing:0.05em;
+  }
+  .price-tier{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:0.05em;margin-bottom:12px;}
+  .price-amount{font-size:44px;font-weight:700;color:var(--text-strong);margin-bottom:4px;}
+  .price-amount span{font-size:16px;font-weight:400;color:var(--text-muted);}
+  .price-desc{font-size:13px;color:var(--text-muted);margin-bottom:24px;}
+  .price-features{text-align:left;display:flex;flex-direction:column;gap:10px;}
+  .price-features li{
+    font-size:13px;color:var(--text);list-style:none;
+    display:flex;align-items:center;gap:8px;
+  }
+  .price-features li::before{content:'✓';color:var(--green);font-weight:700;font-size:12px;}
+
+  /* 杠杆 */
+  .leverage-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .leverage-card{
+    padding:28px;background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);transition:all .3s;
+  }
+  .leverage-card:hover{border-color:var(--border-hover);}
+  .leverage-num{font-size:40px;font-weight:700;color:var(--accent);margin-bottom:8px;}
+  .leverage-card h3{font-size:17px;font-weight:600;color:var(--text-strong);margin-bottom:6px;}
+  .leverage-card p{font-size:13px;color:var(--text-muted);}
+
+  /* CTA */
+  .cta-section{
+    text-align:center;padding:100px 0;
+    background:linear-gradient(180deg,transparent 0%,rgba(99,102,241,0.05) 100%);
+  }
+  .cta-section h2{
+    font-size:clamp(32px,5vw,56px);font-weight:300;line-height:1.15;
+    letter-spacing:-0.02em;color:var(--text-strong);margin-bottom:24px;
+  }
+  .cta-section h2 strong{font-weight:700;}
+  .cta-section p{font-size:16px;color:var(--text-muted);margin-bottom:36px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 32px;border-radius:12px;font-size:15px;font-weight:600;
+    text-decoration:none;transition:all .25s;cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 20px rgba(99,102,241,0.4);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(99,102,241,0.5);}
+
+  /* 底部 */
+  footer{
+    text-align:center;padding:40px 0;border-top:1px solid var(--border);
+    font-size:12px;color:var(--text-muted);
   }
 
-  .eyebrow {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 0.4em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 36px;
-    opacity: 0;
-    animation: fadeUp 1.2s ease-out 0.2s forwards;
-  }
+  /* 动画 */
+  .fade-up{opacity:0;transform:translateY(20px);transition:all .6s cubic-bezier(0.22,1,0.36,1);}
+  .fade-up.visible{opacity:1;transform:translateY(0);}
 
-  .eyebrow::before, .eyebrow::after {
-    content: '';
-    display: inline-block;
-    width: 40px;
-    height: 1px;
-    background: var(--gold-soft);
-    vertical-align: middle;
-    margin: 0 18px;
-  }
-
-  h1 {
-    font-family: 'Noto Serif SC', serif;
-    font-weight: 200;
-    font-size: clamp(38px, 6vw, 68px);
-    letter-spacing: 0.08em;
-    line-height: 1.3;
-    color: var(--text);
-    margin-bottom: 32px;
-    opacity: 0;
-    animation: fadeUp 1.4s ease-out 0.4s forwards;
-  }
-
-  h1 .accent {
-    color: var(--gold);
-    font-weight: 300;
-  }
-
-  .subtitle {
-    font-size: 15px;
-    font-weight: 300;
-    color: var(--text-muted);
-    letter-spacing: 0.1em;
-    max-width: 560px;
-    margin: 0 auto;
-    line-height: 2;
-    opacity: 0;
-    animation: fadeUp 1.4s ease-out 0.6s forwards;
-  }
-
-  .hero-divider {
-    width: 1px;
-    height: 80px;
-    background: linear-gradient(180deg, transparent, var(--gold-soft), transparent);
-    margin: 80px auto 0;
-    opacity: 0;
-    animation: fadeUp 1.4s ease-out 0.8s forwards;
-  }
-
-  /* ===== Section ===== */
-  section {
-    padding: 80px 0;
-    position: relative;
-  }
-
-  .section-label {
-    display: flex;
-    align-items: baseline;
-    gap: 24px;
-    margin-bottom: 48px;
-  }
-
-  .section-num {
-    font-family: 'Noto Serif SC', serif;
-    font-weight: 200;
-    font-size: 14px;
-    color: var(--gold);
-    letter-spacing: 0.2em;
-  }
-
-  .section-title {
-    font-family: 'Noto Serif SC', serif;
-    font-weight: 200;
-    font-size: clamp(26px, 3.5vw, 38px);
-    letter-spacing: 0.1em;
-    color: var(--text);
-  }
-
-  .section-title .meta {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 13px;
-    font-weight: 300;
-    color: var(--text-dim);
-    letter-spacing: 0.15em;
-    margin-left: 16px;
-  }
-
-  .section-line {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--gold-faint), transparent);
-  }
-
-  /* ===== Glass Card ===== */
-  .glass-card {
-    background: rgba(255, 255, 255, 0.035);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 0.5px solid transparent;
-    border-image: linear-gradient(135deg, rgba(201, 169, 110, 0.4), rgba(201, 169, 110, 0.05) 50%, rgba(201, 169, 110, 0.2)) 1;
-    padding: 48px 56px;
-    position: relative;
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .glass-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border: 0.5px solid rgba(201, 169, 110, 0.15);
-    pointer-events: none;
-  }
-
-  .glass-card:hover {
-    background: rgba(255, 255, 255, 0.05);
-    transform: translateY(-2px);
-  }
-
-  /* 列表样式 */
-  .item-list {
-    list-style: none;
-    padding: 0;
-  }
-
-  .item-list li {
-    display: flex;
-    align-items: flex-start;
-    padding: 14px 0;
-    color: var(--text);
-    font-size: 15px;
-    font-weight: 300;
-    letter-spacing: 0.04em;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-    transition: all 0.4s ease;
-  }
-
-  .item-list li:last-child { border-bottom: none; }
-
-  .item-list li::before {
-    content: '';
-    flex-shrink: 0;
-    width: 6px;
-    height: 6px;
-    margin-top: 11px;
-    margin-right: 20px;
-    background: var(--gold);
-    border-radius: 50%;
-    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
-  }
-
-  .item-list li:hover {
-    color: var(--gold);
-    padding-left: 8px;
-  }
-
-  .outcome {
-    margin-top: 32px;
-    padding-top: 28px;
-    border-top: 1px solid rgba(201, 169, 110, 0.15);
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-  }
-
-  .outcome-label {
-    font-size: 11px;
-    letter-spacing: 0.3em;
-    color: var(--gold);
-    text-transform: uppercase;
-    flex-shrink: 0;
-    font-weight: 400;
-  }
-
-  .outcome-text {
-    font-family: 'Noto Serif SC', serif;
-    font-weight: 300;
-    font-size: 17px;
-    color: var(--text);
-    letter-spacing: 0.05em;
-    line-height: 1.7;
-  }
-
-  /* ===== Grid layouts ===== */
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-  }
-
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-
-  /* ===== 交付物清单 ===== */
-  .deliverables {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    border-top: 0.5px solid rgba(201, 169, 110, 0.2);
-    border-left: 0.5px solid rgba(201, 169, 110, 0.2);
-  }
-
-  .deliverable-item {
-    padding: 32px 28px;
-    border-right: 0.5px solid rgba(201, 169, 110, 0.2);
-    border-bottom: 0.5px solid rgba(201, 169, 110, 0.2);
-    display: flex;
-    align-items: flex-start;
-    gap: 18px;
-    transition: background 0.5s ease;
-  }
-
-  .deliverable-item:hover {
-    background: rgba(201, 169, 110, 0.04);
-  }
-
-  .deliverable-num {
-    font-family: 'Noto Serif SC', serif;
-    font-weight: 200;
-    font-size: 22px;
-    color: var(--gold);
-    line-height: 1;
-    flex-shrink: 0;
-    min-width: 28px;
-  }
-
-  .deliverable-text {
-    font-size: 14px;
-    color: var(--text);
-    font-weight: 300;
-    letter-spacing: 0.04em;
-    line-height: 1.6;
-  }
-
-  /* ===== 定价 ===== */
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-
-  .pricing-card {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 0.5px solid rgba(201, 169, 110, 0.2);
-    padding: 56px 40px;
-    text-align: center;
-    position: relative;
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .pricing-card.featured {
-    border-color: rgba(201, 169, 110, 0.5);
-    background: rgba(201, 169, 110, 0.04);
-  }
-
-  .pricing-card.featured::after {
-    content: '';
-    position: absolute;
-    top: -0.5px;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  }
-
-  .pricing-card:hover {
-    transform: translateY(-4px);
-  }
-
-  .pricing-tier {
-    font-family: 'Noto Serif SC', serif;
-    font-weight: 300;
-    font-size: 20px;
-    color: var(--text);
-    letter-spacing: 0.2em;
-    margin-bottom: 32px;
-  }
-
-  .pricing-tier-en {
-    font-size: 10px;
-    color: var(--text-dim);
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-  }
-
-  .price {
-    font-family: 'Noto Serif SC', serif;
-    font-weight: 200;
-    font-size: 42px;
-    color: var(--gold);
-    letter-spacing: 0.05em;
-    margin-bottom: 8px;
-  }
-
-  .price-note {
-    font-size: 12px;
-    color: var(--text-dim);
-    letter-spacing: 0.2em;
-  }
-
-  /* ===== 杠杆 ===== */
-  .leverage-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0;
-  }
-
-  .leverage-item {
-    padding: 40px 32px;
-    border: 0.5px solid rgba(201, 169, 110, 0.12);
-    margin: -0.5px;
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    transition: all 0.5s ease;
-  }
-
-  .leverage-item:hover {
-    background: rgba(201, 169, 110, 0.03);
-    border-color: rgba(201, 169, 110, 0.3);
-    z-index: 1;
-  }
-
-  .leverage-num {
-    font-family: 'Noto Serif SC', serif;
-    font-weight: 200;
-    font-size: 32px;
-    color: var(--gold);
-    line-height: 1;
-    opacity: 0.7;
-  }
-
-  .leverage-text {
-    font-family: 'Noto Serif SC', serif;
-    font-weight: 300;
-    font-size: 18px;
-    color: var(--text);
-    letter-spacing: 0.08em;
-  }
-
-  /* ===== Footer ===== */
-  footer {
-    padding: 120px 0 80px;
-    text-align: center;
-    border-top: 0.5px solid rgba(201, 169, 110, 0.15);
-    margin-top: 80px;
-  }
-
-  .footer-mark {
-    width: 40px;
-    height: 40px;
-    margin: 0 auto 32px;
-    border: 0.5px solid var(--gold);
-    transform: rotate(45deg);
-    position: relative;
-  }
-
-  .footer-mark::after {
-    content: '';
-    position: absolute;
-    inset: 6px;
-    border: 0.5px solid var(--gold-soft);
-  }
-
-  .footer-text {
-    font-family: 'Noto Serif SC', serif;
-    font-weight: 200;
-    font-size: 18px;
-    color: var(--text);
-    letter-spacing: 0.25em;
-    margin-bottom: 12px;
-  }
-
-  .footer-sub {
-    font-size: 11px;
-    color: var(--text-dim);
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-  }
-
-  /* ===== Animations ===== */
-  @keyframes fadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ===== Responsive ===== */
-  @media (max-width: 768px) {
-    .container { padding: 0 24px; }
-    header { padding: 100px 0 60px; }
-    .grid-2, .grid-3, .pricing-grid, .deliverables, .leverage-list {
-      grid-template-columns: 1fr;
-    }
-    .glass-card { padding: 32px 28px; }
-    .section-label { flex-wrap: wrap; gap: 12px; }
-    .section-line { display: none; }
-    .eyebrow::before, .eyebrow::after { width: 20px; margin: 0 10px; }
+  /* 移动端 */
+  @media(max-width:768px){
+    .grid-2,.grid-3,.grid-4,.pricing-grid,.leverage-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .hero{padding:60px 0 40px;}
+    .section{padding:60px 0;}
+    .timeline-item{grid-template-columns:60px 1fr;gap:16px;}
+    .timeline-day{font-size:24px;}
   }
 </style>
 </head>
 <body>
-<div class="grain"></div>
+<div class="bg-glow"></div>
 
-<header>
-  <div class="container">
-    <div class="eyebrow">AI · ACCOMPANIMENT · PROGRAM</div>
-    <h1>AI陪跑 · <span class="accent">20天</span>客户交付清单</h1>
-    <p class="subtitle">客户20天内能学会什么、能得到什么，一目了然。</p>
-    <div class="hero-divider"></div>
+<nav>
+  <div class="nav-inner">
+    <div class="logo"><div class="logo-icon"></div>AI 陪跑</div>
+    <div class="nav-links">
+      <a href="#stages">节奏</a>
+      <a href="#verify">验证</a>
+      <a href="#deliver">交付</a>
+      <a href="#pricing">定价</a>
+      <a href="#contact" class="nav-cta">联系</a>
+    </div>
   </div>
-</header>
+</nav>
 
-<main>
+<div class="wrap">
+  <!-- Hero -->
+  <section class="hero fade-up">
+    <div class="hero-badge"><span class="dot"></span>正在服务</div>
+    <h1>20天<br><strong>从零到独立获客</strong></h1>
+    <p class="sub">不是教你做内容，是陪你跑完第一条闭环</p>
+  </section>
 
-  <!-- 一、账号基建 -->
-  <section class="reveal">
-    <div class="container">
-      <div class="section-label">
-        <span class="section-num">— 01</span>
-        <h2 class="section-title">账号基建<span class="meta">第1-3天交付</span></h2>
-        <div class="section-line"></div>
+  <!-- 四阶段 -->
+  <section class="section" id="stages">
+    <div class="fade-up">
+      <div class="section-label">执行节奏</div>
+      <h2>四阶段 · <strong>20天陪跑</strong></h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item fade-up">
+        <div class="timeline-day">D1-5</div>
+        <div class="timeline-content">
+          <h3>账号基建</h3>
+          <p>抖音/小红书账号诊断、定位校准、主页装修、团购挂载、基础数据埋点</p>
+          <div class="timeline-tags"><span>账号诊断</span><span>定位</span><span>团购</span></div>
+        </div>
       </div>
-      <div class="glass-card">
-        <ul class="item-list">
-          <li>抖音蓝V认证</li>
-          <li>团购套餐设计 3-6档</li>
-          <li>账号主页装修</li>
-          <li>基础数据录入</li>
+      <div class="timeline-item fade-up">
+        <div class="timeline-day">D6-12</div>
+        <div class="timeline-content">
+          <h3>内容生产</h3>
+          <p>爆款选题库搭建、脚本模板交付、拍摄指导、剪辑流程标准化</p>
+          <div class="timeline-tags"><span>选题</span><span>脚本</span><span>拍摄</span><span>剪辑</span></div>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-day">D13-17</div>
+        <div class="timeline-content">
+          <h3>获客转化</h3>
+          <p>私域引流链路设计、话术SOP、客户分层、转化追踪表</p>
+          <div class="timeline-tags"><span>私域</span><span>话术</span><span>转化</span></div>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-day">D18-20</div>
+        <div class="timeline-content">
+          <h3>AI工具上手</h3>
+          <p>用AI批量生产选题、生成脚本、自动剪辑、数据复盘</p>
+          <div class="timeline-tags"><span>AI选题</span><span>AI脚本</span><span>自动剪辑</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 验证 -->
+  <section class="section" id="verify">
+    <div class="fade-up">
+      <div class="section-label">能力验收</div>
+      <h2>20天后 · <strong>独立能力验证</strong></h2>
+    </div>
+    <div class="checklist">
+      <div class="check-item fade-up">
+        <div class="check-icon">✓</div>
+        <div class="check-text"><h4>能独立选题</h4><p>不靠灵感，靠方法论和数据筛选</p></div>
+      </div>
+      <div class="check-item fade-up">
+        <div class="check-icon">✓</div>
+        <div class="check-text"><h4>能独立拍摄剪辑</h4><p>掌握标准化流程，一条视频2小时内出片</p></div>
+      </div>
+      <div class="check-item fade-up">
+        <div class="check-icon">✓</div>
+        <div class="check-text"><h4>能独立投放获客</h4><p>会看数据、会调预算、会优化ROI</p></div>
+      </div>
+      <div class="check-item fade-up">
+        <div class="check-icon">✓</div>
+        <div class="check-text"><h4>能用AI提效</h4><p>选题、脚本、剪辑、复盘全流程AI辅助</p></div>
+      </div>
+      <div class="check-item fade-up">
+        <div class="check-icon">✓</div>
+        <div class="check-text"><h4>能持续产出</h4><p>建立内容资产库，不依赖外部团队</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 交付物 -->
+  <section class="section" id="deliver">
+    <div class="fade-up">
+      <div class="section-label">交付清单</div>
+      <h2>9项 <strong>交付物</strong></h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card fade-up">
+        <div class="card-icon">📋</div>
+        <h3>账号定位文档</h3>
+        <p>人设、内容方向、差异化策略</p>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon">🎯</div>
+        <h3>选题库（100+）</h3>
+        <p>按品类/场景/热点分类，持续更新</p>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon">📝</div>
+        <h3>脚本模板（10套）</h3>
+        <p>开头-钩子-卖点-CTA标准化结构</p>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon">🎬</div>
+        <h3>拍摄SOP</h3>
+        <p>机位、灯光、构图、节奏标准化</p>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon">✂️</div>
+        <h3>剪辑流程</h3>
+        <p>模板化剪辑，一条2小时内完成</p>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon">💬</div>
+        <h3>话术SOP</h3>
+        <p>私域引流、咨询、成交全流程话术</p>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon">📊</div>
+        <h3>数据看板</h3>
+        <p>核心指标追踪、周报模板</p>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon">🤖</div>
+        <h3>AI工具包</h3>
+        <p>选题/脚本/剪辑AI工作流</p>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon">📦</div>
+        <h3>内容资产库</h3>
+        <p>素材、封面、BGM、特效资源</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 定价 -->
+  <section class="section" id="pricing">
+    <div class="fade-up">
+      <div class="section-label">合作方案</div>
+      <h2>三档 <strong>定价参考</strong></h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card fade-up">
+        <div class="price-tier">轻陪跑</div>
+        <div class="price-amount">2,980<span>元</span></div>
+        <div class="price-desc">适合有基础、需要方法论升级</div>
+        <ul class="price-features">
+          <li>账号诊断+定位文档</li>
+          <li>选题库（50条）</li>
+          <li>脚本模板（5套）</li>
+          <li>4次线上指导</li>
         </ul>
-        <div class="outcome">
-          <span class="outcome-label">客户能做到</span>
-          <p class="outcome-text">知道团购怎么定价上架</p>
-        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 二、内容生产 -->
-  <section class="reveal">
-    <div class="container">
-      <div class="section-label">
-        <span class="section-num">— 02</span>
-        <h2 class="section-title">内容生产<span class="meta">第1-10天教会 · 第11-20天独立执行</span></h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="glass-card">
-        <ul class="item-list">
-          <li>20天选题排期表</li>
-          <li>14种钩子话术</li>
-          <li>拍摄SOP</li>
-          <li>AI脚本生成</li>
-          <li>标签策略</li>
+      <div class="price-card featured fade-up">
+        <div class="price-tier">标准陪跑</div>
+        <div class="price-amount">5,980<span>元</span></div>
+        <div class="price-desc">20天全流程陪跑，手把手带完</div>
+        <ul class="price-features">
+          <li>全部9项交付物</li>
+          <li>20天每日跟进</li>
+          <li>无限次答疑</li>
+          <li>AI工具包完整版</li>
         </ul>
-        <div class="outcome">
-          <span class="outcome-label">客户能做到</span>
-          <p class="outcome-text">每天15分钟独立完成一条短视频</p>
-        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 三、获客转化 -->
-  <section class="reveal">
-    <div class="container">
-      <div class="section-label">
-        <span class="section-num">— 03</span>
-        <h2 class="section-title">获客转化<span class="meta">第7-14天逐步教会</span></h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="glass-card">
-        <ul class="item-list">
-          <li>线上引流路径</li>
-          <li>到店接待SOP</li>
-          <li>朋友圈运营</li>
-          <li>数据记录模板</li>
-        </ul>
-        <div class="outcome">
-          <span class="outcome-label">客户能做到</span>
-          <p class="outcome-text">知道怎么把人约到店升单</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 四、AI工具上手 -->
-  <section class="reveal">
-    <div class="container">
-      <div class="section-label">
-        <span class="section-num">— 04</span>
-        <h2 class="section-title">AI工具上手<span class="meta">贯穿20天</span></h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="glass-card">
-        <ul class="item-list">
-          <li>开拍 APP</li>
-          <li>MiMo 豆包</li>
-          <li>水印相机</li>
-          <li>数据表格</li>
-        </ul>
-        <div class="outcome">
-          <span class="outcome-label">客户能做到</span>
-          <p class="outcome-text">不依赖任何人独立完成全流程</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 五、20天后独立能力验证 -->
-  <section class="reveal">
-    <div class="container">
-      <div class="section-label">
-        <span class="section-num">— 05</span>
-        <h2 class="section-title">20天后独立能力验证</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="glass-card">
-        <ul class="item-list">
-          <li>内容输出每周 ≥ 3条</li>
-          <li>自然播放 ≥ 300</li>
-          <li>咨询 ≥ 3条</li>
-          <li>团购核销 ≥ 1单</li>
-          <li>能自己复盘</li>
+      <div class="price-card fade-up">
+        <div class="price-tier">深度陪跑</div>
+        <div class="price-amount">9,980<span>元</span></div>
+        <div class="price-desc">含代运营+持续优化，90天陪跑</div>
+        <ul class="price-features">
+          <li>标准陪跑全部内容</li>
+          <li>前30天代运营</li>
+          <li>90天数据优化</li>
+          <li>季度复盘+策略调整</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- 六、交付物清单 -->
-  <section class="reveal">
-    <div class="container">
-      <div class="section-label">
-        <span class="section-num">— 06</span>
-        <h2 class="section-title">交付物清单</h2>
-        <div class="section-line"></div>
+  <!-- 杠杆 -->
+  <section class="section">
+    <div class="fade-up">
+      <div class="section-label">为什么选我们</div>
+      <h2>我们的 <strong>杠杆</strong></h2>
+    </div>
+    <div class="leverage-grid">
+      <div class="leverage-card fade-up">
+        <div class="leverage-num">01</div>
+        <h3>AI原生工作流</h3>
+        <p>不是教你用AI，是用AI帮你干活。选题、脚本、剪辑、复盘全链路AI提效。</p>
       </div>
-      <div class="deliverables">
-        <div class="deliverable-item">
-          <span class="deliverable-num">01</span>
-          <span class="deliverable-text">蓝V认证 + 团购上架</span>
-        </div>
-        <div class="deliverable-item">
-          <span class="deliverable-num">02</span>
-          <span class="deliverable-text">20天选题排期表</span>
-        </div>
-        <div class="deliverable-item">
-          <span class="deliverable-num">03</span>
-          <span class="deliverable-text">14种钩子话术库</span>
-        </div>
-        <div class="deliverable-item">
-          <span class="deliverable-num">04</span>
-          <span class="deliverable-text">拍摄SOP</span>
-        </div>
-        <div class="deliverable-item">
-          <span class="deliverable-num">05</span>
-          <span class="deliverable-text">接待SOP + 升单话术</span>
-        </div>
-        <div class="deliverable-item">
-          <span class="deliverable-num">06</span>
-          <span class="deliverable-text">每日数据记录模板</span>
-        </div>
-        <div class="deliverable-item">
-          <span class="deliverable-num">07</span>
-          <span class="deliverable-text">AI工具使用指南</span>
-        </div>
-        <div class="deliverable-item">
-          <span class="deliverable-num">08</span>
-          <span class="deliverable-text">2次复盘通话</span>
-        </div>
-        <div class="deliverable-item">
-          <span class="deliverable-num">09</span>
-          <span class="deliverable-text">20天独立能力评估报告</span>
-        </div>
+      <div class="leverage-card fade-up">
+        <div class="leverage-num">02</div>
+        <h3>实战验证</h3>
+        <p>所有方法论都来自真实项目验证，不是理论课程。</p>
+      </div>
+      <div class="leverage-card fade-up">
+        <div class="leverage-num">03</div>
+        <h3>标准化交付</h3>
+        <p>9项交付物全部模板化，拿来就能用，不靠灵感靠流程。</p>
+      </div>
+      <div class="leverage-card fade-up">
+        <div class="leverage-num">04</div>
+        <h3>持续迭代</h3>
+        <p>平台规则变化、算法更新、新玩法，持续同步不掉队。</p>
       </div>
     </div>
   </section>
 
-  <!-- 七、定价参考 -->
-  <section class="reveal">
-    <div class="container">
-      <div class="section-label">
-        <span class="section-num">— 07</span>
-        <h2 class="section-title">定价参考</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="pricing-grid">
-        <div class="pricing-card">
-          <div class="pricing-tier-en">BASIC</div>
-          <div class="pricing-tier">基础版</div>
-          <div class="price">¥？</div>
-          <div class="price-note">ENTRY LEVEL</div>
-        </div>
-        <div class="pricing-card featured">
-          <div class="pricing-tier-en">STANDARD</div>
-          <div class="pricing-tier">标准版</div>
-          <div class="price">¥？</div>
-          <div class="price-note">RECOMMENDED</div>
-        </div>
-        <div class="pricing-card">
-          <div class="pricing-tier-en">FLAGSHIP</div>
-          <div class="pricing-tier">旗舰版</div>
-          <div class="price">¥？</div>
-          <div class="price-note">PREMIUM TIER</div>
-        </div>
-      </div>
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="fade-up">
+      <h2>让每个实体店<br><strong>都会用AI获客</strong></h2>
+      <p>20天，从零到独立。不是课程，是陪跑。</p>
+      <a href="#" class="btn btn-primary">立即咨询 →</a>
     </div>
   </section>
-
-  <!-- 八、我们的杠杆 -->
-  <section class="reveal">
-    <div class="container">
-      <div class="section-label">
-        <span class="section-num">— 08</span>
-        <h2 class="section-title">我们的杠杆</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="leverage-list">
-        <div class="leverage-item">
-          <span class="leverage-num">01</span>
-          <span class="leverage-text">AI工具降人工</span>
-        </div>
-        <div class="leverage-item">
-          <span class="leverage-num">02</span>
-          <span class="leverage-text">SOP标准化</span>
-        </div>
-        <div class="leverage-item">
-          <span class="leverage-num">03</span>
-          <span class="leverage-text">案例驱动获客</span>
-        </div>
-        <div class="leverage-item">
-          <span class="leverage-num">04</span>
-          <span class="leverage-text">线上引流线下转化</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
+</div>
 
 <footer>
-  <div class="container">
-    <div class="footer-mark"></div>
-    <p class="footer-text">AI陪跑 · 让每个实体店都会用AI获客</p>
-    <p class="footer-sub">AI · ACCOMPANIMENT · PROGRAM</p>
-  </div>
+  <p>© 2026 AI陪跑计划 · 让获客不再靠运气</p>
 </footer>
 
 <script>
-  // 滚动渐显
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -80px 0px'
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
   });
-
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
