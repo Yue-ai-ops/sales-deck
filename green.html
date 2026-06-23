@@ -1,0 +1,1185 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI陪跑 · 20天客户交付清单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --bg-soft: #ede5d4;
+    --fg: #1b3a2a;
+    --fg-soft: #3d5a4a;
+    --muted: #6b7a6e;
+    --accent: #2d6a4f;
+    --accent-dark: #1b4332;
+    --accent-light: #74c69d;
+    --card: #ffffff;
+    --border: #d8d0bf;
+    --border-soft: #e5dcc8;
+    --shadow: 0 10px 40px rgba(27, 58, 42, 0.08);
+    --shadow-hover: 0 18px 50px rgba(27, 58, 42, 0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* 背景纹理 */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle at 15% 20%, rgba(45, 106, 79, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(116, 198, 157, 0.05) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(245, 240, 232, 0.3) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* 导航 */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(245, 240, 232, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-soft);
+    z-index: 1000;
+    transition: all 0.3s ease;
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--accent-dark);
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(45, 106, 79, 0.15);
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--fg-soft);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; left: 0;
+    width: 0; height: 2px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    background: none;
+    border: none;
+  }
+  .hamburger span {
+    width: 26px; height: 2px;
+    background: var(--accent-dark);
+    transition: 0.3s;
+  }
+  .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 40px 30px;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+    z-index: 999;
+  }
+  .mobile-menu.open { transform: translateY(0); }
+  .mobile-menu a {
+    display: block;
+    padding: 14px 0;
+    color: var(--fg);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-soft);
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+  }
+
+  /* 主体容器 */
+  main {
+    position: relative;
+    z-index: 1;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 160px 0 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(116, 198, 157, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; left: -150px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(45, 106, 79, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    padding: 8px 20px;
+    background: rgba(45, 106, 79, 0.08);
+    color: var(--accent);
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(45, 106, 79, 0.15);
+  }
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 900;
+    color: var(--accent-dark);
+    line-height: 1.2;
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+  }
+  .hero h1 .accent {
+    color: var(--accent);
+    position: relative;
+  }
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 19px);
+    color: var(--fg-soft);
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+  .hero-meta {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    text-align: center;
+  }
+  .hero-meta-num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .hero-meta-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* Section 通用 */
+  section {
+    padding: 90px 0;
+    position: relative;
+  }
+  .section-head {
+    margin-bottom: 50px;
+    display: flex;
+    align-items: flex-end;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+  .section-num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 80px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 0.9;
+    opacity: 0.25;
+  }
+  .section-title-wrap { flex: 1; min-width: 250px; }
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(26px, 3.5vw, 38px);
+    font-weight: 700;
+    color: var(--accent-dark);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 15px;
+    letter-spacing: 0.5px;
+  }
+  .section-sub .pill {
+    display: inline-block;
+    padding: 3px 12px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 100px;
+    font-size: 12px;
+    margin-right: 8px;
+    font-weight: 500;
+  }
+
+  /* 表格 */
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-soft);
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-wrap::-webkit-scrollbar { height: 6px; }
+  .table-wrap::-webkit-scrollbar-track { background: var(--bg); }
+  .table-wrap::-webkit-scrollbar-thumb { background: var(--accent-light); border-radius: 3px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+  }
+  thead tr {
+    background: var(--accent-dark);
+  }
+  thead th {
+    color: #f5f0e8;
+    padding: 18px 22px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1px;
+    font-family: 'Noto Serif SC', serif;
+  }
+  thead th:first-child { border-radius: 0; text-align: center; width: 70px; }
+  tbody td {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--fg);
+    font-size: 15px;
+    vertical-align: top;
+  }
+  tbody td:first-child {
+    text-align: center;
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 18px;
+  }
+  tbody td:nth-child(2) {
+    font-weight: 600;
+    color: var(--accent-dark);
+    font-family: 'Noto Serif SC', serif;
+  }
+  tbody tr:hover { background: rgba(45, 106, 79, 0.03); }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .table-note {
+    margin-top: 20px;
+    padding: 18px 24px;
+    background: linear-gradient(135deg, rgba(45, 106, 79, 0.08), rgba(116, 198, 157, 0.08));
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    color: var(--accent-dark);
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .table-note::before {
+    content: '✓';
+    width: 26px; height: 26px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .table-note strong { color: var(--accent); }
+
+  /* 交付物清单 */
+  .deliver-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .deliver-item {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 24px 26px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(27, 58, 42, 0.03);
+  }
+  .deliver-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent-light);
+  }
+  .deliver-num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    background: rgba(45, 106, 79, 0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .deliver-text {
+    font-size: 15px;
+    color: var(--fg);
+    font-weight: 500;
+    padding-top: 6px;
+  }
+
+  /* 定价 */
+  .pricing {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .price-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 40px 32px;
+    border: 1px solid var(--border-soft);
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+  .price-card.featured {
+    background: linear-gradient(160deg, var(--accent-dark) 0%, var(--accent) 100%);
+    color: #f5f0e8;
+    transform: scale(1.03);
+    box-shadow: 0 20px 60px rgba(27, 58, 42, 0.25);
+  }
+  .price-card.featured .price-name,
+  .price-card.featured .price-amount { color: #fff; }
+  .price-card.featured .price-desc { color: rgba(245, 240, 232, 0.85); }
+  .price-card.featured .price-feat li { color: rgba(245, 240, 232, 0.9); }
+  .price-card.featured .price-feat li::before { background: var(--accent-light); }
+  .price-card.featured .price-badge {
+    background: var(--accent-light);
+    color: var(--accent-dark);
+  }
+
+  .price-card:hover:not(.featured) {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+  }
+  .price-badge {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  .price-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin-bottom: 8px;
+  }
+  .price-desc {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+    min-height: 40px;
+  }
+  .price-amount {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 30px;
+    padding-bottom: 24px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .price-amount .currency { font-size: 24px; vertical-align: top; margin-right: 4px; }
+  .price-feat {
+    list-style: none;
+  }
+  .price-feat li {
+    padding: 10px 0;
+    color: var(--fg-soft);
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .price-feat li::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-top: 9px;
+    flex-shrink: 0;
+  }
+
+  /* 杠杆 */
+  .leverage {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .leverage-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 36px 28px;
+    text-align: center;
+    border: 1px solid var(--border-soft);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .leverage-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .leverage-card:hover::before { transform: scaleX(1); }
+  .leverage-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+  }
+  .leverage-icon {
+    width: 64px; height: 64px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, rgba(45, 106, 79, 0.1), rgba(116, 198, 157, 0.15));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .leverage-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent-dark);
+    margin-bottom: 10px;
+  }
+  .leverage-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* 页脚 */
+  footer {
+    background: var(--accent-dark);
+    color: rgba(245, 240, 232, 0.85);
+    padding: 60px 0 40px;
+    text-align: center;
+    margin-top: 60px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-logo {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .footer-tag {
+    color: rgba(245, 240, 232, 0.65);
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+  .footer-line {
+    width: 60px;
+    height: 2px;
+    background: var(--accent-light);
+    margin: 24px auto;
+  }
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(245, 240, 232, 0.4);
+    letter-spacing: 1px;
+  }
+
+  /* 滚动淡入动画 */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* 响应式 */
+  @media (max-width: 900px) {
+    .nav-inner { padding: 16px 20px; }
+    .container { padding: 0 16px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: block; }
+    .hero { padding: 120px 0 70px; }
+    .hero-meta { gap: 36px; }
+    section { padding: 60px 0; }
+    .section-head { gap: 16px; margin-bottom: 36px; }
+    .section-num { font-size: 56px; }
+    .pricing { grid-template-columns: 1fr; }
+    .price-card.featured { transform: none; }
+    .leverage { grid-template-columns: repeat(2, 1fr); }
+    .deliver-list { grid-template-columns: 1fr; }
+    thead th, tbody td { padding: 14px 16px; font-size: 14px; }
+  }
+
+  @media (max-width: 560px) {
+    .leverage { grid-template-columns: 1fr; }
+    .hero-meta { gap: 24px; }
+    .hero-meta-num { font-size: 32px; }
+  }
+
+  /* 打印样式 */
+  @media print {
+    body { background: #fff; color: #000; }
+    body::before { display: none; }
+    .nav, .hamburger, .mobile-menu, footer { display: none; }
+    main { padding-top: 0; }
+    section { padding: 20px 0; page-break-inside: avoid; }
+    .container { padding: 0; max-width: 100%; }
+    .hero { padding: 20px 0; }
+    .hero h1 { font-size: 28px; color: #000; }
+    .hero-sub, .section-sub { color: #333; }
+    .section-title, .price-name, .deliver-text { color: #000; }
+    .section-num { color: #666; }
+    .table-wrap, .price-card, .deliver-item, .leverage-card {
+      box-shadow: none;
+      border: 1px solid #ccc;
+      break-inside: avoid;
+    }
+    .price-card.featured {
+      background: #fff;
+      color: #000;
+      transform: none;
+    }
+    .price-card.featured .price-name,
+    .price-card.featured .price-amount,
+    .price-card.featured .price-desc,
+    .price-card.featured .price-feat li { color: #000; }
+    thead tr { background: #eee; }
+    thead th { color: #000; }
+    tbody td { color: #000; border-color: #ddd; }
+    .fade-in { opacity: 1; transform: none; }
+    .table-note { background: #f5f5f5; color: #000; }
+    a { color: #000; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo">AI陪跑</div>
+    <ul class="nav-links">
+      <li><a href="#sec1">账号基建</a></li>
+      <li><a href="#sec2">内容生产</a></li>
+      <li><a href="#sec3">获客转化</a></li>
+      <li><a href="#sec4">AI工具</a></li>
+      <li><a href="#sec5">能力验证</a></li>
+      <li><a href="#sec7">定价参考</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sec1">账号基建</a>
+  <a href="#sec2">内容生产</a>
+  <a href="#sec3">获客转化</a>
+  <a href="#sec4">AI工具</a>
+  <a href="#sec5">能力验证</a>
+  <a href="#sec6">交付物清单</a>
+  <a href="#sec7">定价参考</a>
+  <a href="#sec8">我们的杠杆</a>
+</div>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-tag">20 DAYS · 客户交付清单</span>
+      <h1>AI陪跑 · <span class="accent">20天</span><br>客户交付清单</h1>
+      <p class="hero-sub">客户20天内能学会什么、能得到什么，一目了然。</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <div class="hero-meta-num">20</div>
+          <div class="hero-meta-label">天陪跑周期</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-num">5</div>
+          <div class="hero-meta-label">大交付模块</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-num">9</div>
+          <div class="hero-meta-label">项交付物</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-num">100%</div>
+          <div class="hero-meta-label">独立能力闭环</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 一、账号基建 -->
+  <section id="sec1" class="fade-in">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-num">01</div>
+        <div class="section-title-wrap">
+          <h2 class="section-title">账号基建</h2>
+          <p class="section-sub"><span class="pill">第1-3天</span>完成基础搭建，开通团购能力</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>交付项</th>
+              <th>具体内容</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>抖音蓝V认证</td>
+              <td>帮助客户完成企业蓝V认证，开通团购功能</td>
+              <td>建立账号信任背书，解锁团购上架权限</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>团购套餐设计</td>
+              <td>设计3-6档不同价位的团购套餐</td>
+              <td>覆盖引流款、利润款、升单款多层级</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>账号主页装修</td>
+              <td>头像、背景图、简介、团购入口优化</td>
+              <td>提升主页转化率与品牌专业感</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>基础数据录入</td>
+              <td>设置门店信息、营业时间、联系方式等</td>
+              <td>确保用户能找到门店并完成到店转化</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-note">
+        <span>客户能做到——<strong>知道团购怎么定价、怎么上架</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 二、内容生产 -->
+  <section id="sec2" class="fade-in">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-num">02</div>
+        <div class="section-title-wrap">
+          <h2 class="section-title">内容生产</h2>
+          <p class="section-sub"><span class="pill">第1-10天</span>教会 · <span class="pill">第11-20天</span>独立执行</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>交付项</th>
+              <th>具体内容</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>20天选题排期表</td>
+              <td>按行业定制的20天选题日历</td>
+              <td>告别"今天拍什么"的纠结</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>14种钩子话术</td>
+              <td>吸引停留的开头话术模板</td>
+              <td>提升前3秒完播率</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>拍摄SOP</td>
+              <td>分步骤的拍摄操作流程</td>
+              <td>从设备到取景全流程标准化</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>AI脚本生成</td>
+              <td>用AI工具批量生成口播脚本</td>
+              <td>10分钟产出一条可用脚本</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>标签策略</td>
+              <td>行业相关标签+热门标签组合</td>
+              <td>提升内容自然流量获取能力</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-note">
+        <span>客户能做到——<strong>每天15分钟独立完成一条短视频</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三、获客转化 -->
+  <section id="sec3" class="fade-in">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-num">03</div>
+        <div class="section-title-wrap">
+          <h2 class="section-title">获客转化</h2>
+          <p class="section-sub"><span class="pill">第7-14天</span>逐步教会线上到店全链路</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>交付项</th>
+              <th>具体内容</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>线上引流路径</td>
+              <td>抖音→微信→到店转化的完整路径</td>
+              <td>打通公域到私域到门店的闭环</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>到店接待SOP</td>
+              <td>客户到店后的接待流程与话术</td>
+              <td>标准化接待提升体验与升单率</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>朋友圈运营</td>
+              <td>朋友圈发布节奏与内容规划</td>
+              <td>持续触达已加微客户</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>数据记录模板</td>
+              <td>每日/每周引流到店数据登记</td>
+              <td>用数据驱动决策而非凭感觉</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-note">
+        <span>客户能做到——<strong>知道怎么把人约到店、升单</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 四、AI工具上手 -->
+  <section id="sec4" class="fade-in">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-num">04</div>
+        <div class="section-title-wrap">
+          <h2 class="section-title">AI工具上手</h2>
+          <p class="section-sub"><span class="pill">贯穿20天</span>持续训练工具使用能力</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>工具 / 技能</th>
+              <th>用途</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>开拍APP</td>
+              <td>短视频智能拍摄与快速剪辑</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>MiMo豆包</td>
+              <td>AI脚本生成与文案优化</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>水印相机</td>
+              <td>打卡拍摄时间地点水印</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>数据表格</td>
+              <td>Excel / 飞书模板记录运营数据</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-note">
+        <span>客户能做到——<strong>不依赖任何人独立完成全流程</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 五、独立能力验证 -->
+  <section id="sec5" class="fade-in">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-num">05</div>
+        <div class="section-title-wrap">
+          <h2 class="section-title">20天后独立能力验证</h2>
+          <p class="section-sub">用数据说话，达标才算真正交付完成</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>能力项</th>
+              <th>验收标准</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>内容输出</td>
+              <td>每周 ≥ 3条短视频</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>自然播放</td>
+              <td>单条视频自然播放量 ≥ 300</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>咨询量</td>
+              <td>每周收到 ≥ 3条私信咨询</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>团购核销</td>
+              <td>周核销 ≥ 1单</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>自我复盘</td>
+              <td>能自己看数据、分析问题、调整方向</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 六、交付物清单 -->
+  <section id="sec6" class="fade-in">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-num">06</div>
+        <div class="section-title-wrap">
+          <h2 class="section-title">交付物清单</h2>
+          <p class="section-sub">看得见、摸得着、可复用的实物资产</p>
+        </div>
+      </div>
+      <div class="deliver-list">
+        <div class="deliver-item">
+          <div class="deliver-num">1</div>
+          <div class="deliver-text">蓝V认证 + 团购上架</div>
+        </div>
+        <div class="deliver-item">
+          <div class="deliver-num">2</div>
+          <div class="deliver-text">20天选题排期表</div>
+        </div>
+        <div class="deliver-item">
+          <div class="deliver-num">3</div>
+          <div class="deliver-text">14种钩子话术库</div>
+        </div>
+        <div class="deliver-item">
+          <div class="deliver-num">4</div>
+          <div class="deliver-text">拍摄SOP（含分镜参考）</div>
+        </div>
+        <div class="deliver-item">
+          <div class="deliver-num">5</div>
+          <div class="deliver-text">接待SOP + 升单话术</div>
+        </div>
+        <div class="deliver-item">
+          <div class="deliver-num">6</div>
+          <div class="deliver-text">每日数据记录模板</div>
+        </div>
+        <div class="deliver-item">
+          <div class="deliver-num">7</div>
+          <div class="deliver-text">AI工具使用指南（开拍 / MiMo / 水印相机）</div>
+        </div>
+        <div class="deliver-item">
+          <div class="deliver-num">8</div>
+          <div class="deliver-text">2次1对1复盘通话</div>
+        </div>
+        <div class="deliver-item">
+          <div class="deliver-num">9</div>
+          <div class="deliver-text">20天独立能力评估报告</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 七、定价参考 -->
+  <section id="sec7" class="fade-in">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-num">07</div>
+        <div class="section-title-wrap">
+          <h2 class="section-title">定价参考</h2>
+          <p class="section-sub">三种方案，匹配不同阶段的实体门店</p>
+        </div>
+      </div>
+      <div class="pricing">
+        <div class="price-card">
+          <div class="price-name">基础版</div>
+          <div class="price-desc">适合想先跑通基础流程的门店</div>
+          <div class="price-amount"><span class="currency">¥</span>？</div>
+          <ul class="price-feat">
+            <li>账号基建全流程</li>
+            <li>AI工具上手指导</li>
+            <li>交付物 1-7 项</li>
+            <li>线上答疑支持</li>
+          </ul>
+        </div>
+        <div class="price-card featured">
+          <div class="price-badge">推荐</div>
+          <div class="price-name">标准版</div>
+          <div class="price-desc">基础版 + 复盘指导，性价比之选</div>
+          <div class="price-amount"><span class="currency">¥</span>？</div>
+          <ul class="price-feat">
+            <li>包含基础版全部内容</li>
+            <li>2次1对1复盘通话</li>
+            <li>内容策略指导</li>
+            <li>优先响应支持</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <div class="price-name">旗舰版</div>
+          <div class="price-desc">全程陪跑，确保独立能力达标</div>
+          <div class="price-amount"><span class="currency">¥</span>？</div>
+          <ul class="price-feat">
+            <li>包含标准版全部内容</li>
+            <li>20天全程陪跑</li>
+            <li>独立能力评估报告</li>
+            <li>专属顾问1对1对接</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 八、我们的杠杆 -->
+  <section id="sec8" class="fade-in">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-num">08</div>
+        <div class="section-title-wrap">
+          <h2 class="section-title">我们的杠杆</h2>
+          <p class="section-sub">为什么这套方法能跑通</p>
+        </div>
+      </div>
+      <div class="leverage">
+        <div class="leverage-card">
+          <div class="leverage-icon">AI</div>
+          <div class="leverage-title">AI工具降低人工成本</div>
+          <div class="leverage-desc">用工具替代重复劳动，让一个人活成一支团队</div>
+        </div>
+        <div class="leverage-card">
+          <div class="leverage-icon">SOP</div>
+          <div class="leverage-title">标准化保证交付质量</div>
+          <div class="leverage-desc">流程化作业，每一次交付都有稳定的水准底线</div>
+        </div>
+        <div class="leverage-card">
+          <div class="leverage-icon">例</div>
+          <div class="leverage-title">真实案例驱动获客</div>
+          <div class="leverage-desc">用结果说话，用案例建立信任，让转化自然发生</div>
+        </div>
+        <div class="leverage-card">
+          <div class="leverage-icon">环</div>
+          <div class="leverage-title">线上引流+线下转化闭环</div>
+          <div class="leverage-desc">公域获客、私域沉淀、门店转化，全链路打通</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-logo">AI陪跑</div>
+    <div class="footer-tag">让每个实体店都会用AI获客</div>
+    <div class="footer-line"></div>
+    <div class="footer-copy">© AI陪跑 · 20天客户交付清单</div>
+  </div>
+</footer>
+
+<script>
+  // 汉堡菜单
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // 滚动淡入动画
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  });
+
+  document.querySelectorAll('.fade-in').forEach(el => {
+    observer.observe(el);
+  });
+
+  // 导航栏滚动效果
+  const nav = document.querySelector('.nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      nav.style.boxShadow = '0 4px 30px rgba(27, 58, 42, 0.08)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
+
