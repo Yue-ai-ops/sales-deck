@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI陪跑 · 20天客户交付清单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Noto+Sans+SC:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:#1d1d1f;color:#f5f5f7;
+    font-family:'Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;
+    line-height:1.5;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  
+  /* 导航 */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(29,29,31,0.72);
+    backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .nav-inner{
+    max-width:1200px;margin:0 auto;padding:0 22px;
+    height:48px;display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{font-size:15px;font-weight:600;letter-spacing:-0.01em}
+  .logo span{color:#0071e3}
+  .nav-links{display:flex;gap:32px;list-style:none}
+  .nav-links a{font-size:12px;color:#a1a1a6;transition:color .3s}
+  .nav-links a:hover{color:#f5f5f7}
+  .burger{display:none;background:none;border:none;cursor:pointer;width:24px;height:24px;flex-direction:column;justify-content:center;gap:5px}
+  .burger span{display:block;width:18px;height:1.5px;background:#f5f5f7;transition:.3s}
+  .burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .burger.open span:nth-child(2){transform:translateY(-6.5px) rotate(-45deg)}
+  .mobile-menu{
+    display:none;position:fixed;top:48px;left:0;right:0;
+    background:rgba(29,29,31,0.95);backdrop-filter:blur(20px);
+    padding:20px 22px;border-bottom:1px solid rgba(255,255,255,0.08);
+    transform:translateY(-100%);transition:transform .3s ease;z-index:99;
+  }
+  .mobile-menu.open{transform:translateY(0)}
+  .mobile-menu a{display:block;padding:12px 0;font-size:14px;color:#a1a1a6;border-bottom:1px solid rgba(255,255,255,0.06)}
+  .mobile-menu a:last-child{border-bottom:none}
+  
+  /* Hero */
+  .hero{
+    position:relative;min-height:92vh;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:120px 22px 80px;overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:url('https://picsum.photos/seed/ai-run-hero/1920/1080') center/cover no-repeat;
+    transform:scale(1.05);
+  }
+  .hero-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(29,29,31,0.55) 0%,rgba(29,29,31,0.75) 50%,rgba(29,29,31,0.95) 100%);
+  }
+  .hero-content{position:relative;z-index:2;max-width:1100px;margin:0 auto}
+  .hero-tag{
+    display:inline-block;font-size:13px;color:#0071e3;
+    font-weight:500;letter-spacing:0.02em;margin-bottom:24px;
+    padding:6px 14px;border:1px solid rgba(0,113,227,0.4);border-radius:100px;
+  }
+  .hero h1{
+    font-size:clamp(48px,8vw,96px);font-weight:200;
+    letter-spacing:-0.03em;line-height:1.05;margin-bottom:24px;
+  }
+  .hero h1 .accent{color:#0071e3;font-weight:300}
+  .hero-sub{font-size:18px;color:#a1a1a6;max-width:680px;margin:0 auto;font-weight:300}
+  .hero-scroll{
+    margin-top:60px;font-size:12px;color:#86868b;letter-spacing:0.08em;
+    text-transform:uppercase;display:inline-flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .hero-scroll::after{
+    content:'';width:1px;height:40px;background:linear-gradient(180deg,#86868b,transparent);
+    animation:scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(0.5);opacity:0.5}}
+  
+  /* Section */
+  .section{padding:120px 22px}
+  .section-inner{max-width:980px;margin:0 auto}
+  .section-label{
+    font-size:13px;color:#0071e3;font-weight:500;letter-spacing:0.02em;
+    margin-bottom:16px;text-transform:uppercase;
+  }
+  .section-title{
+    font-size:clamp(32px,5vw,56px);font-weight:200;
+    letter-spacing:-0.02em;line-height:1.1;margin-bottom:20px;
+  }
+  .section-desc{font-size:18px;color:#a1a1a6;font-weight:300;max-width:680px;margin-bottom:60px}
+  
+  /* 卡片网格 */
+  .grid{display:grid;gap:20px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:#2d2d2f;border-radius:20px;padding:32px;
+    transition:transform .4s cubic-bezier(.28,.11,.32,1),background .4s;
+    border:1px solid rgba(255,255,255,0.04);
+    position:relative;overflow:hidden;
+  }
+  .card:hover{transform:translateY(-4px);background:#323234}
+  .card-num{
+    font-size:13px;color:#0071e3;font-weight:600;
+    letter-spacing:0.05em;margin-bottom:18px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .card-num::before{
+    content:'';width:24px;height:1px;background:#0071e3;
+  }
+  .card h3{font-size:19px;font-weight:500;margin-bottom:12px;letter-spacing:-0.01em}
+  .card p{font-size:14px;color:#a1a1a6;line-height:1.6;font-weight:300}
+  .card-list{list-style:none;margin-top:16px}
+  .card-list li{
+    font-size:13px;color:#86868b;padding:6px 0;
+    padding-left:18px;position:relative;line-height:1.5;
+  }
+  .card-list li::before{
+    content:'';position:absolute;left:0;top:13px;
+    width:6px;height:1px;background:#0071e3;
+  }
+  .card-ability{
+    margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.06);
+    font-size:13px;color:#f5f5f7;line-height:1.5;
+  }
+  .card-ability strong{color:#0071e3;font-weight:500}
+  
+  /* 定价 */
+  .pricing-card.featured{
+    background:linear-gradient(180deg,#2d2d2f 0%,#1d1d1f 100%);
+    border:1px solid rgba(0,113,227,0.3);
+  }
+  .pricing-card .badge{
+    display:inline-block;font-size:11px;color:#0071e3;
+    background:rgba(0,113,227,0.12);padding:4px 10px;border-radius:100px;
+    margin-bottom:16px;letter-spacing:0.05em;
+  }
+  .price-name{font-size:20px;font-weight:500;margin-bottom:8px}
+  .price-val{font-size:48px;font-weight:200;letter-spacing:-0.02em;margin-bottom:24px}
+  .price-val small{font-size:14px;color:#86868b;font-weight:300}
+  
+  /* 淡入动画 */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease-out,transform .7s ease-out}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  
+  /* 页脚 */
+  footer{background:#111;padding:80px 22px 40px}
+  .footer-inner{max-width:980px;margin:0 auto}
+  .footer-big{
+    font-size:clamp(28px,4vw,44px);font-weight:200;letter-spacing:-0.02em;
+    line-height:1.2;margin-bottom:40px;
+  }
+  .footer-big span{color:#0071e3}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:32px;border-top:1px solid rgba(255,255,255,0.08);
+    font-size:12px;color:#86868b;
+  }
+  
+  /* 响应式 */
+  @media (max-width:1024px){
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:768px){
+    .nav-links{display:none}
+    .burger{display:flex}
+    .mobile-menu{display:block}
+    .grid-3,.grid-2{grid-template-columns:1fr}
+    .section{padding:80px 22px}
+    .card{padding:24px}
+    .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">AI<span>陪跑</span></a>
+    <ul class="nav-links">
+      <li><a href="#background">项目背景</a></li>
+      <li><a href="#delivery">交付内容</a></li>
+      <li><a href="#pricing">定价</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="菜单"><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#background">项目背景</a>
+  <a href="#delivery">交付内容</a>
+  <a href="#pricing">定价</a>
+  <a href="#contact">联系</a>
+</div>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-tag">20天 · 实体店AI获客陪跑</span>
+    <h1>AI陪跑<br><span class="accent">20天客户交付清单</span></h1>
+    <p class="hero-sub">客户20天内能学会什么、能得到什么，一目了然。</p>
+    <div class="hero-scroll">向下滚动</div>
+  </div>
+</header>
+
+<!-- 1. 账号基建 -->
+<section class="section" id="background">
+  <div class="section-inner">
+    <div class="section-label reveal">01 / 账号基建</div>
+    <h2 class="section-title reveal">第1-3天交付</h2>
+    <p class="section-desc reveal">从0到1搭好抖音本地生活的地基，让团购能上架、能被搜到、能被点开。</p>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="card-num">01</div>
+        <h3>抖音蓝V认证</h3>
+        <p>完成企业蓝V认证，开通本地生活团购功能，让账号具备挂载团购链接的资格。</p>
+        <ul class="card-list">
+          <li>主体资料提交与审核</li>
+          <li>团购功能开通</li>
+          <li>POI门店认领</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">02</div>
+        <h3>团购套餐设计</h3>
+        <p>设计3-6档团购套餐，覆盖引流款、利润款、升单款，价格梯度清晰。</p>
+        <ul class="card-list">
+          <li>引流款：低价高感知</li>
+          <li>利润款：主推SKU</li>
+          <li>升单款：高客单组合</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">03</div>
+        <h3>账号主页装修</h3>
+        <p>头像、昵称、简介、背景图、置顶视频全套设计，让进店用户3秒看懂你是谁。</p>
+        <ul class="card-list">
+          <li>品牌视觉统一</li>
+          <li>简介话术优化</li>
+          <li>基础数据录入</li>
+        </ul>
+        <div class="card-ability"><strong>客户能做到：</strong>知道团购怎么定价上架</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 内容生产 -->
+<section class="section" id="delivery">
+  <div class="section-inner">
+    <div class="section-label reveal">02 / 内容生产</div>
+    <h2 class="section-title reveal">第1-10天教会<br>第11-20天独立执行</h2>
+    <p class="section-desc reveal">不靠灵感、不靠剪辑师，用SOP和AI把短视频变成日活动作。</p>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="card-num">04</div>
+        <h3>20天选题排期表</h3>
+        <p>按"钩子+产品+场景"结构排好的20天选题日历，照着拍就行。</p>
+        <ul class="card-list">
+          <li>每日主题已规划</li>
+          <li>拍摄场景已标注</li>
+          <li>发布时段已设定</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">05</div>
+        <h3>14种钩子话术</h3>
+        <p>覆盖本地生活高频场景的14种开场钩子，前3秒留人率提升3倍。</p>
+        <ul class="card-list">
+          <li>痛点型钩子</li>
+          <li>反差型钩子</li>
+          <li>地域型钩子</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">06</div>
+        <h3>拍摄SOP + AI脚本</h3>
+        <p>一部手机完成拍摄的标准化流程，配合AI脚本生成器，15分钟出一条。</p>
+        <ul class="card-list">
+          <li>拍摄机位与光线</li>
+          <li>AI脚本生成模板</li>
+          <li>标签策略与发布</li>
+        </ul>
+        <div class="card-ability"><strong>客户能做到：</strong>每天15分钟独立完成一条短视频</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 获客转化 -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label reveal">03 / 获客转化</div>
+    <h2 class="section-title reveal">第7-14天逐步教会</h2>
+    <p class="section-desc reveal">从线上流量到线下到店，每一步都有SOP承接，不漏一个咨询。</p>
+    <div class="grid grid-2">
+      <div class="card reveal">
+        <div class="card-num">07</div>
+        <h3>线上引流路径</h3>
+        <p>从视频曝光 → 评论区互动 → 私信咨询 → 团购下单的完整转化链路设计。</p>
+        <ul class="card-list">
+          <li>评论区话术模板</li>
+          <li>私信自动回复设置</li>
+          <li>团购链接挂载逻辑</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">08</div>
+        <h3>到店接待SOP</h3>
+        <p>客户到店后的接待流程、升单话术、复购引导，让每一单都最大化。</p>
+        <ul class="card-list">
+          <li>接待问候话术</li>
+          <li>升单场景设计</li>
+          <li>朋友圈运营节奏</li>
+          <li>数据记录模板</li>
+        </ul>
+        <div class="card-ability"><strong>客户能做到：</strong>知道怎么把人约到店升单</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. AI工具上手 -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label reveal">04 / AI工具上手</div>
+    <h2 class="section-title reveal">贯穿20天</h2>
+    <p class="section-desc reveal">不教概念，只教能立刻用的工具组合。20天后，一个人就是一支内容团队。</p>
+    <div class="grid grid-2">
+      <div class="card reveal">
+        <div class="card-num">09</div>
+        <h3>开拍APP</h3>
+        <p>AI数字人 + 智能剪辑，不会出镜也能批量产出视频。</p>
+        <ul class="card-list">
+          <li>数字人形象选择</li>
+          <li>口播稿一键生成</li>
+          <li>智能剪辑与字幕</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">10</div>
+        <h3>MiMo / 豆包 / 水印相机</h3>
+        <p>AI文案生成 + 数据记录 + 现场取证，全流程工具链闭环。</p>
+        <ul class="card-list">
+          <li>MiMo：选题与脚本</li>
+          <li>豆包：评论与互动</li>
+          <li>水印相机：到店记录</li>
+          <li>数据表格：每日复盘</li>
+        </ul>
+        <div class="card-ability"><strong>客户能做到：</strong>不依赖任何人独立完成全流程</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 独立能力验证 -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label reveal">05 / 20天后独立能力验证</div>
+    <h2 class="section-title reveal">验证标准</h2>
+    <p class="section-desc reveal">20天结束不是终点，是客户独立运转的起点。以下5项指标达标，才算"会了"。</p>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="card-num">指标 01</div>
+        <h3>内容输出</h3>
+        <p>每周 ≥ 3条短视频</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">指标 02</div>
+        <h3>自然播放</h3>
+        <p>单条 ≥ 300 播放</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">指标 03</div>
+        <h3>咨询量</h3>
+        <p>每周 ≥ 3条咨询</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">指标 04</div>
+        <h3>团购核销</h3>
+        <p>每周 ≥ 1 单核销</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">指标 05</div>
+        <h3>独立复盘</h3>
+        <p>能自己看数据、找问题、调动作</p>
+      </div>
+      <div class="card reveal" style="background:linear-gradient(135deg,rgba(0,113,227,0.15),rgba(0,113,227,0.05));border:1px solid rgba(0,113,227,0.3)">
+        <div class="card-num">目标</div>
+        <h3>独立运转</h3>
+        <p>5项全部达标，即可脱离陪跑独立运营。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 交付物清单 -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label reveal">06 / 交付物清单</div>
+    <h2 class="section-title reveal">共9项交付</h2>
+    <p class="section-desc reveal">每一项都是可落地、可复用的资产，20天后全部归客户所有。</p>
+    <div class="grid grid-3">
+      <div class="card reveal"><div class="card-num">交付 01</div><h3>蓝V认证 + 团购上架</h3><p>账号资质与团购套餐全部就位。</p></div>
+      <div class="card reveal"><div class="card-num">交付 02</div><h3>20天选题排期表</h3><p>每日主题、场景、时段一目了然。</p></div>
+      <div class="card reveal"><div class="card-num">交付 03</div><h3>14种钩子话术库</h3><p>覆盖本地生活高频场景的开场模板。</p></div>
+      <div class="card reveal"><div class="card-num">交付 04</div><h3>拍摄SOP</h3><p>机位、光线、口播、剪辑全流程文档。</p></div>
+      <div class="card reveal"><div class="card-num">交付 05</div><h3>接待SOP + 升单话术</h3><p>到店接待到复购的完整话术体系。</p></div>
+      <div class="card reveal"><div class="card-num">交付 06</div><h3>每日数据记录模板</h3><p>播放、咨询、核销每日可追踪。</p></div>
+      <div class="card reveal"><div class="card-num">交付 07</div><h3>AI工具使用指南</h3><p>开拍、MiMo、豆包、水印相机操作手册。</p></div>
+      <div class="card reveal"><div class="card-num">交付 08</div><h3>2次复盘通话</h3><p>第10天中期复盘 + 第20天总结复盘。</p></div>
+      <div class="card reveal"><div class="card-num">交付 09</div><h3>独立能力评估报告</h3><p>5项指标达标情况与后续建议。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 定价 -->
+<section class="section" id="pricing">
+  <div class="section-inner">
+    <div class="section-label reveal">07 / 定价参考</div>
+    <h2 class="section-title reveal">三种陪跑方案</h2>
+    <p class="section-desc reveal">根据门店阶段与团队配置选择，20天为一个陪跑周期。</p>
+    <div class="grid grid-3">
+      <div class="card pricing-card reveal">
+        <div class="price-name">基础版</div>
+        <div class="price-val">¥？<small>/20天</small></div>
+        <ul class="card-list">
+          <li>账号基建全套交付</li>
+          <li>选题表 + 钩子话术</li>
+          <li>1次复盘通话</li>
+          <li>AI工具使用指南</li>
+        </ul>
+      </div>
+      <div class="card pricing-card featured reveal">
+        <span class="badge">推荐</span>
+        <div class="price-name">标准版</div>
+        <div class="price-val">¥？<small>/20天</small></div>
+        <ul class="card-list">
+          <li>基础版全部内容</li>
+          <li>拍摄SOP + 接待SOP</li>
+          <li>2次复盘通话</li>
+          <li>数据记录模板</li>
+          <li>独立能力评估报告</li>
+        </ul>
+      </div>
+      <div class="card pricing-card reveal">
+        <div class="price-name">旗舰版</div>
+        <div class="price-val">¥？<small>/20天</small></div>
+        <ul class="card-list">
+          <li>标准版全部内容</li>
+          <li>1对1专属陪跑群</li>
+          <li>每日数据点评</li>
+          <li>到店1次实地指导</li>
+          <li>30天延展答疑</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 我们的杠杆 -->
+<section class="section" id="contact">
+  <div class="section-inner">
+    <div class="section-label reveal">08 / 我们的杠杆</div>
+    <h2 class="section-title reveal">为什么是20天</h2>
+    <p class="section-desc reveal">不是教你做内容，是用4个杠杆把获客这件事变成可复制的动作。</p>
+    <div class="grid grid-2">
+      <div class="card reveal">
+        <div class="card-num">杠杆 01</div>
+        <h3>AI工具降人工</h3>
+        <p>用开拍、MiMo、豆包替代剪辑师、文案、客服，一个人干三个人的活。</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">杠杆 02</div>
+        <h3>SOP标准化</h3>
+        <p>把"拍什么、怎么拍、怎么发、怎么接"全部写成文档，照做即可。</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">杠杆 03</div>
+        <h3>案例驱动获客</h3>
+        <p>用真实门店案例做内容素材，比广告更可信、比口播更转化。</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">杠杆 04</div>
+        <h3>线上引流线下转化</h3>
+        <p>抖音拿咨询，到店做升单。流量在线上，钱在线下。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-big reveal">AI陪跑 · 让每个实体店<br>都会用<span>AI获客</span></div>
+    <div class="footer-bottom">
+      <div>© 2025 AI陪跑 · 20天客户交付清单</div>
+      <div>抖音本地生活 · 实体店AI获客陪跑</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 汉堡菜单
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // 滚动淡入 + stagger
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const section = entry.target.closest('.section') || entry.target.closest('footer') || entry.target;
+        const reveals = section.querySelectorAll('.reveal');
+        reveals.forEach((el, i) => {
+          setTimeout(() => el.classList.add('visible'), i * 100);
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+
+  // 给每个section的第一个reveal元素做观察触发点
+  document.querySelectorAll('.section, footer').forEach(s => {
+    const first = s.querySelector('.reveal');
+    if (first) observer.observe(first);
+  });
+
+  // 兜底：单独观察所有reveal
+  document.querySelectorAll('.reveal').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Hero 立即显示
+  document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('visible'));
+</script>
+
+</body>
+</html>
