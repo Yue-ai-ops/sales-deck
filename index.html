@@ -3,54 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI陪跑 · 20天客户交付清单 — 风格选择</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<title>AI陪跑 · 20天客户交付清单</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@200;300;400;500;700&family=Noto+Serif+SC:wght@200;300;400;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#111;font-family:'Noto Sans SC',sans-serif;color:#eee;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
-.wrap{max-width:700px;width:100%;text-align:center}
-h1{font-size:26px;font-weight:400;letter-spacing:2px;margin-bottom:6px}
-.sub{color:#777;font-size:13px;margin-bottom:48px;letter-spacing:1px}
-.cards{display:grid;gap:16px}
-a.card{display:flex;align-items:center;gap:20px;padding:24px 28px;border-radius:14px;text-decoration:none;transition:transform .25s,box-shadow .25s;border:1px solid rgba(255,255,255,.06)}
-a.card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
-a.card .num{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;opacity:.3;min-width:48px;text-align:left}
-a.card .info{text-align:left}
-a.card .name{font-size:16px;font-weight:500;letter-spacing:1px}
-a.card .desc{font-size:12px;margin-top:4px;opacity:.5;letter-spacing:.5px}
-/* 杂志风 */
-.c1{background:linear-gradient(135deg,#1a1610,#2a2218)}
-.c1 .name{color:#c8a878}
-.c1 .num{color:#c8a878}
-/* 电影感 */
-.c2{background:linear-gradient(135deg,#080808,#15120e)}
-.c2 .name{color:#d4a853}
-.c2 .num{color:#d4a853}
-/* 日式极简 */
-.c3{background:linear-gradient(135deg,#0a0f0a,#111a11)}
-.c3 .name{color:#7fb069}
-.c3 .num{color:#7fb069}
-@media(max-width:480px){h1{font-size:20px}.cards{gap:12px}a.card{padding:18px 20px}}
+html{scroll-behavior:smooth}
+body{background:#08080c;color:#e8e4df;font-family:'Noto Sans SC',sans-serif;overflow-x:hidden;min-height:100vh}
+
+/* ── 动态渐变背景 ── */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+.bg::before{content:'';position:absolute;width:150%;height:150%;top:-25%;left:-25%;background:conic-gradient(from 0deg at 50% 50%,#0a0a1a,#1a0a2a,#0a1a2a,#0a0a1a);animation:rotateBg 30s linear infinite}
+@keyframes rotateBg{to{transform:rotate(360deg)}}
+.bg .orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.15;animation:float 20s ease-in-out infinite}
+.bg .orb:nth-child(2){width:600px;height:600px;background:#667eea;top:10%;left:20%;animation-delay:-5s}
+.bg .orb:nth-child(3){width:500px;height:500px;background:#764ba2;bottom:10%;right:15%;animation-delay:-10s}
+.bg .orb:nth-child(4){width:400px;height:400px;background:#f093fb;top:50%;left:60%;animation-delay:-15s}
+@keyframes float{0%,100%{transform:translate(0,0)}33%{transform:translate(30px,-40px)}66%{transform:translate(-20px,30px)}}
+
+/* ── 噪点纹理 ── */
+.noise{position:fixed;inset:0;z-index:1;opacity:.03;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:256px}
+
+/* ── 主容器 ── */
+.main{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 24px}
+
+/* ── 顶部标签 ── */
+.tag{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border:1px solid rgba(255,255,255,.1);border-radius:100px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:40px;backdrop-filter:blur(10px);background:rgba(255,255,255,.03);opacity:0;animation:fadeUp .8s .2s forwards}
+.tag .dot{width:6px;height:6px;border-radius:50%;background:#667eea;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── 标题区 ── */
+.hero-text{text-align:center;margin-bottom:60px;opacity:0;animation:fadeUp .8s .4s forwards}
+.hero-text h1{font-family:'Noto Serif SC',serif;font-weight:200;font-size:clamp(32px,6vw,56px);letter-spacing:6px;line-height:1.3;margin-bottom:16px}
+.hero-text h1 span{background:linear-gradient(135deg,#667eea,#f093fb);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-text p{font-size:clamp(13px,1.5vw,16px);color:rgba(255,255,255,.4);font-weight:300;letter-spacing:2px}
+
+/* ── 卡片网格 ── */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:780px;width:100%}
+a.card{position:relative;display:flex;flex-direction:column;padding:36px 32px;border-radius:20px;text-decoration:none;color:#e8e4df;border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(20px);background:rgba(255,255,255,.04);transition:all .4s cubic-bezier(.22,1,.36,1);overflow:hidden;opacity:0;animation:fadeUp .8s forwards}
+a.card:nth-child(1){animation-delay:.6s}
+a.card:nth-child(2){animation-delay:.7s}
+a.card:nth-child(3){animation-delay:.8s}
+a.card:nth-child(4){animation-delay:.9s}
+a.card::before{content:'';position:absolute;inset:0;border-radius:20px;opacity:0;transition:opacity .4s}
+a.card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.15)}
+a.card:hover::before{opacity:1}
+
+/* 每张卡片独特的渐变 */
+a.card.c1::before{background:linear-gradient(135deg,rgba(200,168,120,.08),transparent)}
+a.card.c2::before{background:linear-gradient(135deg,rgba(212,168,83,.08),transparent)}
+a.card.c3::before{background:linear-gradient(135deg,rgba(127,176,105,.08),transparent)}
+a.card.c4::before{background:linear-gradient(135deg,rgba(102,126,234,.08),transparent)}
+
+a.card .num{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;opacity:.08;position:absolute;top:20px;right:28px;line-height:1}
+a.card .icon{font-size:28px;margin-bottom:16px;display:block}
+a.card .name{font-family:'Noto Serif SC',serif;font-size:18px;font-weight:400;letter-spacing:2px;margin-bottom:8px}
+a.card .desc{font-size:12px;color:rgba(255,255,255,.35);line-height:1.7;letter-spacing:.5px}
+a.card .arrow{margin-top:auto;padding-top:20px;font-size:12px;color:rgba(255,255,255,.2);letter-spacing:2px;transition:color .3s,transform .3s}
+a.card:hover .arrow{color:rgba(255,255,255,.5);transform:translateX(4px)}
+
+/* ── 底部信息 ── */
+.footer-info{margin-top:60px;text-align:center;opacity:0;animation:fadeUp .8s 1.1s forwards}
+.footer-info p{font-size:11px;color:rgba(255,255,255,.2);letter-spacing:2px}
+
+/* ── 动画 ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+/* ── 响应式 ── */
+@media(max-width:640px){
+  .cards{grid-template-columns:1fr;gap:14px}
+  a.card{padding:28px 24px}
+  a.card .num{font-size:36px}
+  .main{padding:40px 16px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>AI陪跑 · 20天客户交付清单</h1>
-  <p class="sub">选择一个风格版本</p>
+
+<div class="bg">
+  <div class="orb"></div>
+  <div class="orb"></div>
+  <div class="orb"></div>
+</div>
+<div class="noise"></div>
+
+<div class="main">
+  <div class="tag"><span class="dot"></span>AI-Powered · 20-Day Program</div>
+
+  <div class="hero-text">
+    <h1>AI陪跑 · <span>20天</span><br>客户交付清单</h1>
+    <p>选择一个风格版本预览</p>
+  </div>
+
   <div class="cards">
     <a class="card c1" href="magazine.html">
-      <div class="num">01</div>
-      <div class="info"><div class="name">杂志编辑风</div><div class="desc">不对称排版 · 大字标题 · 视差滚动 · picsum背景图</div></div>
+      <span class="num">01</span>
+      <span class="icon">📐</span>
+      <div class="name">杂志编辑风</div>
+      <div class="desc">不对称排版 · 大字标题 · 视差滚动 · 高端杂志内页感</div>
+      <div class="arrow">查看 →</div>
     </a>
     <a class="card c2" href="cinema.html">
-      <div class="num">02</div>
-      <div class="info"><div class="name">暗黑电影感</div><div class="desc">全屏Hero · 戏剧光影 · 时间线布局 · 鼠标微光</div></div>
+      <span class="num">02</span>
+      <span class="icon">🎬</span>
+      <div class="name">暗黑电影感</div>
+      <div class="desc">全屏Hero · 戏剧光影 · 时间线 · 鼠标微光跟随</div>
+      <div class="arrow">查看 →</div>
     </a>
     <a class="card c3" href="zen.html">
-      <div class="num">03</div>
-      <div class="info"><div class="name">日式极简</div><div class="desc">禅意留白 · 极慢动画 · 水墨纹理 · 呼吸感</div></div>
+      <span class="num">03</span>
+      <span class="icon">🍃</span>
+      <div class="name">日式极简</div>
+      <div class="desc">禅意留白 · 极慢动画 · 水墨纹理 · 呼吸感排版</div>
+      <div class="arrow">查看 →</div>
+    </a>
+    <a class="card c4" href="glass.html">
+      <span class="num">04</span>
+      <span class="icon">💎</span>
+      <div class="name">玻璃渐变</div>
+      <div class="desc">毛玻璃卡片 · 彩色渐变背景 · 悬浮效果 · 现代感</div>
+      <div class="arrow">查看 →</div>
     </a>
   </div>
+
+  <div class="footer-info">
+    <p>AI陪跑 · 让每个实体店都会用AI获客</p>
+  </div>
 </div>
+
 </body>
 </html>
