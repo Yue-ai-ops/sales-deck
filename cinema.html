@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI陪跑 · 20天客户交付清单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505;
+  --fg:#e8e4df;
+  --muted:#8a857d;
+  --gold:#d4a853;
+  --gold-soft:rgba(212,168,83,0.15);
+  --line:rgba(232,228,223,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+  cursor:none;
+}
+@media (pointer:coarse){body{cursor:auto}}
+
+/* 鼠标跟随微光 */
+.cursor-glow{
+  position:fixed;
+  width:500px;height:500px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(212,168,83,0.12) 0%,rgba(212,168,83,0.04) 30%,transparent 70%);
+  pointer-events:none;
+  z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:opacity 0.3s;
+  mix-blend-mode:screen;
+}
+.cursor-dot{
+  position:fixed;
+  width:6px;height:6px;
+  background:var(--gold);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 12px var(--gold);
+}
+@media (pointer:coarse){.cursor-glow,.cursor-dot{display:none}}
+
+/* 顶部进度条 */
+.progress-bar{
+  position:fixed;top:0;left:0;
+  height:2px;background:linear-gradient(90deg,var(--gold),transparent);
+  z-index:10000;width:0%;
+  transition:width 0.1s;
+}
+
+/* 导航 */
+.nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:1000;
+  padding:24px 48px;
+  display:flex;justify-content:space-between;align-items:center;
+  mix-blend-mode:difference;
+}
+.nav-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;letter-spacing:4px;
+  color:var(--fg);
+}
+.nav-tag{
+  font-family:'Noto Serif SC',serif;
+  font-size:12px;letter-spacing:6px;
+  color:var(--gold);
+}
+
+/* Section 通用 */
+section{
+  position:relative;
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:120px 48px;
+  overflow:hidden;
+}
+.bg-layer{
+  position:absolute;inset:0;
+  z-index:0;
+  background-size:cover;
+  background-position:center;
+  will-change:transform;
+}
+.bg-mask{
+  position:absolute;inset:0;
+  z-index:1;
+  background:
+    linear-gradient(180deg,rgba(5,5,5,0.85) 0%,rgba(5,5,5,0.55) 40%,rgba(5,5,5,0.85) 100%),
+    radial-gradient(ellipse at center,transparent 0%,rgba(5,5,5,0.6) 100%);
+}
+.bg-vignette{
+  position:absolute;inset:0;
+  z-index:2;
+  box-shadow:inset 0 0 200px 80px rgba(5,5,5,0.9);
+  pointer-events:none;
+}
+.content{
+  position:relative;
+  z-index:3;
+  max-width:1200px;
+  width:100%;
+}
+
+/* 通用文字 */
+.eyebrow{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:14px;
+  letter-spacing:6px;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:24px;
+  display:flex;align-items:center;gap:16px;
+}
+.eyebrow::before{
+  content:'';width:48px;height:1px;background:var(--gold);
+}
+.section-title{
+  font-family:'Noto Serif SC',serif;
+  font-weight:400;
+  font-size:clamp(32px,4.5vw,56px);
+  line-height:1.2;
+  letter-spacing:2px;
+  margin-bottom:32px;
+}
+.section-title em{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:var(--gold);
+  font-weight:400;
+}
+.section-sub{
+  font-size:15px;
+  color:var(--muted);
+  letter-spacing:1px;
+  max-width:600px;
+}
+
+/* Hero */
+.hero{
+  text-align:center;
+}
+.hero .eyebrow{justify-content:center}
+.hero .eyebrow::after{
+  content:'';width:48px;height:1px;background:var(--gold);
+}
+.hero-title{
+  font-family:'Noto Serif SC',serif;
+  font-weight:500;
+  font-size:clamp(40px,7vw,96px);
+  line-height:1.1;
+  letter-spacing:4px;
+  margin-bottom:32px;
+}
+.hero-title .gold{
+  color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-weight:400;
+}
+.hero-sub{
+  font-size:clamp(14px,1.4vw,18px);
+  color:var(--muted);
+  letter-spacing:3px;
+  max-width:680px;
+  margin:0 auto 80px;
+}
+.hero-meta{
+  display:flex;justify-content:center;gap:48px;
+  margin-top:48px;
+  flex-wrap:wrap;
+}
+.hero-meta-item{
+  text-align:center;
+}
+.hero-meta-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px;
+  color:var(--gold);
+  font-weight:300;
+  line-height:1;
+}
+.hero-meta-label{
+  font-size:11px;letter-spacing:4px;color:var(--muted);
+  margin-top:8px;
+}
+
+.scroll-indicator{
+  position:absolute;
+  bottom:40px;left:50%;
+  transform:translateX(-50%);
+  z-index:5;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.scroll-line{
+  width:1px;height:60px;
+  background:linear-gradient(180deg,transparent,var(--gold),transparent);
+  position:relative;
+  overflow:hidden;
+}
+.scroll-line::after{
+  content:'';position:absolute;
+  top:-30px;left:0;width:100%;height:30px;
+  background:var(--gold);
+  animation:scrollDown 2s ease-in-out infinite;
+}
+@keyframes scrollDown{
+  0%{top:-30px}
+  100%{top:90px}
+}
+.scroll-text{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:12px;letter-spacing:4px;color:var(--gold);
+}
+
+/* Module block */
+.module-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:start;
+}
+.module-left .module-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:120px;
+  font-weight:300;
+  color:var(--gold);
+  line-height:1;
+  opacity:0.4;
+  margin-bottom:16px;
+}
+.module-days{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:var(--gold);
+  font-size:14px;letter-spacing:4px;
+  margin-bottom:16px;
+}
+.module-right{
+  padding-top:40px;
+}
+.deliver-list{
+  list-style:none;
+  margin-top:32px;
+}
+.deliver-list li{
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+  display:flex;gap:20px;align-items:baseline;
+  font-size:15px;
+  color:var(--fg);
+}
+.deliver-list li::before{
+  content:'';
+  display:inline-block;
+  width:6px;height:6px;
+  background:var(--gold);
+  border-radius:50%;
+  flex-shrink:0;
+  transform:translateY(-2px);
+}
+.outcome-box{
+  margin-top:40px;
+  padding:24px 28px;
+  border-left:2px solid var(--gold);
+  background:linear-gradient(90deg,var(--gold-soft),transparent);
+}
+.outcome-label{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:13px;letter-spacing:3px;
+  color:var(--gold);
+  margin-bottom:8px;
+}
+.outcome-text{
+  font-family:'Noto Serif SC',serif;
+  font-size:17px;
+  color:var(--fg);
+  line-height:1.6;
+}
+
+/* Timeline */
+.timeline{
+  position:relative;
+  margin-top:60px;
+  padding-left:40px;
+}
+.timeline::before{
+  content:'';
+  position:absolute;
+  left:8px;top:8px;bottom:8px;
+  width:1px;
+  background:linear-gradient(180deg,var(--gold),transparent);
+}
+.timeline-item{
+  position:relative;
+  padding:20px 0 20px 32px;
+  opacity:0;transform:translateX(-20px);
+  transition:all 0.8s ease;
+}
+.timeline-item.visible{opacity:1;transform:translateX(0)}
+.timeline-item::before{
+  content:'';
+  position:absolute;
+  left:-36px;top:28px;
+  width:17px;height:17px;
+  border:1px solid var(--gold);
+  background:var(--bg);
+  border-radius:50%;
+}
+.timeline-item::after{
+  content:'';
+  position:absolute;
+  left:-30px;top:34px;
+  width:5px;height:5px;
+  background:var(--gold);
+  border-radius:50%;
+  box-shadow:0 0 10px var(--gold);
+}
+.timeline-icon{
+  font-size:24px;
+  margin-bottom:8px;
+  display:block;
+}
+.timeline-title{
+  font-family:'Noto Serif SC',serif;
+  font-size:18px;
+  color:var(--fg);
+  margin-bottom:6px;
+  letter-spacing:1px;
+}
+.timeline-desc{
+  font-size:13px;
+  color:var(--muted);
+  letter-spacing:1px;
+}
+
+/* 能力验证 - 数字列表 */
+.verify-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:24px;
+  margin-top:60px;
+}
+.verify-card{
+  text-align:center;
+  padding:40px 20px;
+  border:1px solid var(--line);
+  background:rgba(232,228,223,0.02);
+  backdrop-filter:blur(10px);
+  transition:all 0.5s;
+  position:relative;
+  overflow:hidden;
+}
+.verify-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0;transition:opacity 0.5s;
+}
+.verify-card:hover{
+  border-color:var(--gold);
+  background:rgba(212,168,83,0.05);
+  transform:translateY(-8px);
+}
+.verify-card:hover::before{opacity:1}
+.verify-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:64px;
+  color:var(--gold);
+  font-weight:300;
+  line-height:1;
+  margin-bottom:16px;
+}
+.verify-text{
+  font-family:'Noto Serif SC',serif;
+  font-size:14px;
+  color:var(--fg);
+  letter-spacing:1px;
+}
+
+/* Pricing */
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:32px;
+  margin-top:60px;
+}
+.price-card{
+  padding:48px 36px;
+  border:1px solid var(--line);
+  background:rgba(232,228,223,0.02);
+  position:relative;
+  transition:all 0.5s;
+  backdrop-filter:blur(10px);
+}
+.price-card.featured{
+  border-color:var(--gold);
+  background:linear-gradient(180deg,rgba(212,168,83,0.08),rgba(212,168,83,0.02));
+  transform:scale(1.04);
+}
+.price-card:hover{
+  border-color:var(--gold);
+  transform:translateY(-8px);
+}
+.price-card.featured:hover{transform:scale(1.04) translateY(-8px)}
+.price-badge{
+  position:absolute;
+  top:-12px;left:50%;
+  transform:translateX(-50%);
+  background:var(--gold);
+  color:var(--bg);
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:12px;
+  padding:4px 16px;
+  letter-spacing:3px;
+}
+.price-tier{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:14px;
+  color:var(--gold);
+  letter-spacing:4px;
+  margin-bottom:16px;
+}
+.price-name{
+  font-family:'Noto Serif SC',serif;
+  font-size:28px;
+  margin-bottom:32px;
+  letter-spacing:2px;
+}
+.price-value{
+  font-family:'Cormorant Garamond',serif;
+  font-size:72px;
+  font-weight:300;
+  color:var(--fg);
+  line-height:1;
+  margin-bottom:8px;
+}
+.price-value .currency{
+  font-size:32px;color:var(--gold);vertical-align:top;
+}
+.price-value .q{
+  color:var(--gold);
+}
+.price-period{
+  font-size:12px;color:var(--muted);letter-spacing:3px;
+  margin-bottom:40px;
+}
+.price-features{
+  list-style:none;
+}
+.price-features li{
+  padding:12px 0;
+  font-size:13px;
+  color:var(--muted);
+  border-bottom:1px solid var(--line);
+  display:flex;gap:10px;
+}
+.price-features li::before{
+  content:'—';color:var(--gold);
+}
+
+/* Leverage */
+.leverage-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+  margin-top:60px;
+}
+.lev-card{
+  padding:36px 28px;
+  border-top:1px solid var(--gold);
+  background:rgba(5,5,5,0.4);
+  backdrop-filter:blur(8px);
+  transition:all 0.5s;
+  position:relative;
+}
+.lev-card:hover{
+  background:rgba(212,168,83,0.05);
+  transform:translateY(-6px);
+}
+.lev-num{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:14px;
+  color:var(--gold);
+  letter-spacing:3px;
+  margin-bottom:24px;
+}
+.lev-title{
+  font-family:'Noto Serif SC',serif;
+  font-size:20px;
+  margin-bottom:12px;
+  letter-spacing:1px;
+}
+.lev-desc{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+/* Footer */
+.footer{
+  padding:100px 48px 60px;
+  text-align:center;
+  background:#000;
+  position:relative;
+}
+.footer-line{
+  width:80px;height:1px;
+  background:var(--gold);
+  margin:0 auto 40px;
+}
+.footer-text{
+  font-family:'Noto Serif SC',serif;
+  font-size:clamp(20px,2.5vw,32px);
+  letter-spacing:4px;
+  margin-bottom:16px;
+}
+.footer-text .gold{color:var(--gold)}
+.footer-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:13px;
+  color:var(--muted);
+  letter-spacing:6px;
+  margin-bottom:60px;
+}
+.footer-meta{
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:3px;
+  opacity:0.5;
+}
+
+/* Reveal animation */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity 1s ease,transform 1s ease;
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+.reveal-stagger > *{
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity 0.8s ease,transform 0.8s ease;
+}
+.reveal-stagger.visible > *{
+  opacity:1;
+  transform:translateY(0);
+}
+.reveal-stagger.visible > *:nth-child(1){transition-delay:0.1s}
+.reveal-stagger.visible > *:nth-child(2){transition-delay:0.2s}
+.reveal-stagger.visible > *:nth-child(3){transition-delay:0.3s}
+.reveal-stagger.visible > *:nth-child(4){transition-delay:0.4s}
+.reveal-stagger.visible > *:nth-child(5){transition-delay:0.5s}
+.reveal-stagger.visible > *:nth-child(6){transition-delay:0.6s}
+.reveal-stagger.visible > *:nth-child(7){transition-delay:0.7s}
+.reveal-stagger.visible > *:nth-child(8){transition-delay:0.8s}
+.reveal-stagger.visible > *:nth-child(9){transition-delay:0.9s}
+
+/* Responsive */
+@media (max-width:900px){
+  .nav{padding:20px 24px}
+  .nav-brand{font-size:14px;letter-spacing:2px}
+  .nav-tag{font-size:10px;letter-spacing:3px}
+  section{padding:100px 24px}
+  .module-grid{grid-template-columns:1fr;gap:40px}
+  .module-left .module-num{font-size:80px}
+  .verify-grid{grid-template-columns:repeat(2,1fr)}
+  .pricing-grid{grid-template-columns:1fr;gap:24px}
+  .price-card.featured{transform:none}
+  .price-card.featured:hover{transform:translateY(-8px)}
+  .leverage-grid{grid-template-columns:1fr 1fr}
+  .hero-meta{gap:24px}
+  .hero-meta-num{font-size:36px}
+  .footer{padding:80px 24px 40px}
+}
+@media (max-width:560px){
+  .verify-grid{grid-template-columns:1fr 1fr}
+  .leverage-grid{grid-template-columns:1fr}
+  .timeline{padding-left:24px}
+  .timeline-item{padding-left:24px}
+  .timeline-item::before{left:-28px}
+  .timeline-item::after{left:-22px}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="nav">
+  <div class="nav-brand">AI · ESCORT</div>
+  <div class="nav-tag">二十日交付清单</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="bg-layer" data-bg="cinema1"></div>
+  <div class="bg-mask"></div>
+  <div class="bg-vignette"></div>
+  <div class="content">
+    <div class="eyebrow reveal">A 20-Day Cinematic Journey</div>
+    <h1 class="hero-title reveal">
+      AI陪跑 <span class="gold">·</span><br>
+      20天客户交付清单
+    </h1>
+    <p class="hero-sub reveal">
+      客户20天内能学会什么、能得到什么，一目了然。
+    </p>
+    <div class="hero-meta reveal">
+      <div class="hero-meta-item">
+        <div class="hero-meta-num">20</div>
+        <div class="hero-meta-label">DAYS</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-num">05</div>
+        <div class="hero-meta-label">MODULES</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-num">09</div>
+        <div class="hero-meta-label">DELIVERABLES</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-num">∞</div>
+        <div class="hero-meta-label">INDEPENDENCE</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-text">SCROLL</div>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- 模块一 账号基建 -->
+<section id="m1">
+  <div class="bg-layer" data-bg="cinema2"></div>
+  <div class="bg-mask"></div>
+  <div class="bg-vignette"></div>
+  <div class="content">
+    <div class="module-grid">
+      <div class="module-left reveal-stagger">
+        <div class="module-num">01</div>
+        <div class="module-days">DAY 01 — DAY 03</div>
+        <div class="eyebrow">Foundation</div>
+        <h2 class="section-title">账号<em>基建</em></h2>
+        <p class="section-sub">从零到一，搭建可被搜索、可被信任、可被下单的账号底座。</p>
+      </div>
+      <div class="module-right reveal-stagger">
+        <ul class="deliver-list">
+          <li>抖音蓝V认证</li>
+          <li>团购套餐设计 3-6 档</li>
+          <li>账号主页装修</li>
+          <li>基础数据录入</li>
+        </ul>
+        <div class="outcome-box">
+          <div class="outcome-label">— Customer Can Do</div>
+          <div class="outcome-text">知道团购怎么定价上架</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 模块二 内容生产 -->
+<section id="m2">
+  <div class="bg-layer" data-bg="cinema3"></div>
+  <div class="bg-mask"></div>
+  <div class="bg-vignette"></div>
+  <div class="content">
+    <div class="module-grid">
+      <div class="module-left reveal-stagger">
+        <div class="module-num">02</div>
+        <div class="module-days">DAY 01 — DAY 20</div>
+        <div class="eyebrow">Content Engine</div>
+        <h2 class="section-title">内容<em>生产</em></h2>
+        <p class="section-sub">前10天手把手教，后10天独立执行，最终形成可持续的内容肌肉。</p>
+      </div>
+      <div class="module-right reveal-stagger">
+        <ul class="deliver-list">
+          <li>20天选题排期表</li>
+          <li>14种钩子话术</li>
+          <li>拍摄 SOP</li>
+          <li>AI 脚本生成</li>
+          <li>标签策略</li>
+        </ul>
+        <div class="outcome-box">
+          <div class="outcome-label">— Customer Can Do</div>
+          <div class="outcome-text">每天15分钟独立完成一条短视频</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 模块三 获客转化 -->
+<section id="m3">
+  <div class="bg-layer" data-bg="cinema4"></div>
+  <div class="bg-mask"></div>
+  <div class="bg-vignette"></div>
+  <div class="content">
+    <div class="module-grid">
+      <div class="module-left reveal-stagger">
+        <div class="module-num">03</div>
+        <div class="module-days">DAY 07 — DAY 14</div>
+        <div class="eyebrow">Acquisition</div>
+        <h2 class="section-title">获客<em>转化</em></h2>
+        <p class="section-sub">线上引流，线下承接，把流量变成留量，把留量变成销量。</p>
+      </div>
+      <div class="module-right reveal-stagger">
+        <ul class="deliver-list">
+          <li>线上引流路径</li>
+          <li>到店接待 SOP</li>
+          <li>朋友圈运营</li>
+          <li>数据记录模板</li>
+        </ul>
+        <div class="outcome-box">
+          <div class="outcome-label">— Customer Can Do</div>
+          <div class="outcome-text">知道怎么把人约到店升单</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 模块四 AI工具 -->
+<section id="m4">
+  <div class="bg-layer" data-bg="cinema5"></div>
+  <div class="bg-mask"></div>
+  <div class="bg-vignette"></div>
+  <div class="content">
+    <div class="module-grid">
+      <div class="module-left reveal-stagger">
+        <div class="module-num">04</div>
+        <div class="module-days">THROUGHOUT 20 DAYS</div>
+        <div class="eyebrow">AI Toolkit</div>
+        <h2 class="section-title">AI工具<em>上手</em></h2>
+        <p class="section-sub">贯穿20天的工具训练，让AI成为客户的第二大脑。</p>
+      </div>
+      <div class="module-right reveal-stagger">
+        <ul class="deliver-list">
+          <li>开拍 APP</li>
+          <li>MiMo 豆包</li>
+          <li>水印相机</li>
+          <li>数据表格</li>
+        </ul>
+        <div class="outcome-box">
+          <div class="outcome-label">— Customer Can Do</div>
+          <div class="outcome-text">不依赖任何人独立完成全流程</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 模块五 独立能力验证 -->
+<section id="m5">
+  <div class="bg-layer" data-bg="cinema6"></div>
+  <div class="bg-mask"></div>
+  <div class="bg-vignette"></div>
+  <div class="content">
+    <div class="reveal">
+      <div class="eyebrow">Final Verification</div>
+      <h2 class="section-title">20天后<em>独立能力</em>验证</h2>
+      <p class="section-sub">五项硬指标，量化"会了"的标准。</p>
+    </div>
+    <div class="verify-grid reveal-stagger">
+      <div class="verify-card">
+        <div class="verify-num">≥3</div>
+        <div class="verify-text">内容输出<br>每周条数</div>
+      </div>
+      <div class="verify-card">
+        <div class="verify-num">≥300</div>
+        <div class="verify-text">自然<br>播放量</div>
+      </div>
+      <div class="verify-card">
+        <div class="verify-num">≥3</div>
+        <div class="verify-text">咨询<br>条数</div>
+      </div>
+      <div class="verify-card">
+        <div class="verify-num">≥1</div>
+        <div class="verify-text">团购<br>核销单</div>
+      </div>
+      <div class="verify-card">
+        <div class="verify-num">✓</div>
+        <div class="verify-text">能自己<br>复盘</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 模块六 交付物清单 -->
+<section id="m6">
+  <div class="bg-layer" data-bg="cinema7"></div>
+  <div class="bg-mask"></div>
+  <div class="bg-vignette"></div>
+  <div class="content">
+    <div class="reveal" style="text-align:center;margin-bottom:20px">
+      <div class="eyebrow" style="justify-content:center">Deliverables · 09 Items</div>
+      <h2 class="section-title">交付物<em>清单</em></h2>
+      <p class="section-sub" style="margin:0 auto">九件实物交付，每一件都可被检验、可被复用。</p>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="timeline-item">
+        <span class="timeline-icon">📋</span>
+        <div class="timeline-title">蓝V认证 + 团购上架</div>
+        <div class="timeline-desc">官方资质就位，套餐正式上线可被搜索</div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-icon">📅</span>
+        <div class="timeline-title">20天选题排期表</div>
+        <div class="timeline-desc">日更节奏一目了然，告别"今天拍什么"的焦虑</div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-icon">🎣</span>
+        <div class="timeline-title">14种钩子话术库</div>
+        <div class="timeline-desc">前3秒留人的武器库，按场景即取即用</div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-icon">🎬</span>
+        <div class="timeline-title">拍摄 SOP</div>
+        <div class="timeline-desc">从机位到剪辑，标准化流程可复制</div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-icon">🤝</span>
+        <div class="timeline-title">接待 SOP + 升单话术</div>
+        <div class="timeline-desc">人到店后的转化路径与开口模板</div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-icon">📊</span>
+        <div class="timeline-title">每日数据记录模板</div>
+        <div class="timeline-desc">关键指标可视化，问题无处遁形</div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-icon">🤖</span>
+        <div class="timeline-title">AI工具使用指南</div>
+        <div class="timeline-desc">四大工具操作手册，新手友好</div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-icon">📞</span>
+        <div class="timeline-title">2次复盘通话</div>
+        <div class="timeline-desc">中期纠偏 + 终期总结，确保落地</div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-icon">📜</span>
+        <div class="timeline-title">20天独立能力评估报告</div>
+        <div class="timeline-desc">五项硬指标评分，给出下一阶段建议</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 模块七 定价 -->
+<section id="m7">
+  <div class="bg-layer" data-bg="cinema8"></div>
+  <div class="bg-mask"></div>
+  <div class="bg-vignette"></div>
+  <div class="content">
+    <div class="reveal" style="text-align:center;margin-bottom:20px">
+      <div class="eyebrow" style="justify-content:center">Pricing Reference</div>
+      <h2 class="section-title">定价<em>参考</em></h2>
+      <p class="section-sub" style="margin:0 auto">三档可选，匹配不同阶段实体店的获客需求。</p>
+    </div>
+    <div class="pricing-grid reveal-stagger">
+      <div class="price-card">
+        <div class="price-tier">— Basic —</div>
+        <div class="price-name">基础版</div>
+        <div class="price-value"><span class="currency">¥</span><span class="q">?</span></div>
+        <div class="price-period">20 DAYS · ONE-ON-ONE</div>
+        <ul class="price-features">
+          <li>账号基建 + 团购上架</li>
+          <li>选题表 + 钩子话术库</li>
+          <li>拍摄 SOP</li>
+          <li>1次复盘通话</li>
+          <li>AI工具使用指南</li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge">RECOMMENDED</div>
+        <div class="price-tier">— Standard —</div>
+        <div class="price-name">标准版</div>
+        <div class="price-value"><span class="currency">¥</span><span class="q">?</span></div>
+        <div class="price-period">20 DAYS · ONE-ON-ONE</div>
+        <ul class="price-features">
+          <li>基础版全部内容</li>
+          <li>接待SOP + 升单话术</li>
+          <li>朋友圈运营方案</li>
+          <li>数据记录模板</li>
+          <li>2次复盘通话</li>
+          <li>独立能力评估报告</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">— Flagship —</div>
+        <div class="price-name">旗舰版</div>
+        <div class="price-value"><span class="currency">¥</span><span class="q">?</span></div>
+        <div class="price-period">20 DAYS · ONE-ON-ONE</div>
+        <ul class="price-features">
+          <li>标准版全部内容</li>
+          <li>专属行业案例拆解</li>
+          <li>线下到店辅导1次</li>
+          <li>团队培训（≤3人）</li>
+          <li>20天延展答疑</li>
+          <li>季度复盘规划</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 模块八 我们的杠杆 -->
+<section id="m8">
+  <div class="bg-layer" data-bg="cinema1"></div>
+  <div class="bg-mask"></div>
+  <div class="bg-vignette"></div>
+  <div class="content">
+    <div class="reveal" style="text-align:center;margin-bottom:20px">
+      <div class="eyebrow" style="justify-content:center">Our Leverage</div>
+      <h2 class="section-title">我们的<em>杠杆</em></h2>
+      <p class="section-sub" style="margin:0 auto">为什么20天能交付，而不是200天。</p>
+    </div>
+    <div class="leverage-grid reveal-stagger">
+      <div class="lev-card">
+        <div class="lev-num">— 01 —</div>
+        <div class="lev-title">AI工具降人工</div>
+        <div class="lev-desc">用AI替代重复劳动，把创作时间从小时压缩到分钟。</div>
+      </div>
+      <div class="lev-card">
+        <div class="lev-num">— 02 —</div>
+        <div class="lev-title">SOP标准化</div>
+        <div class="lev-desc">每一步都有模板，每一个动作都可复制，不依赖个人天赋。</div>
+      </div>
+      <div class="lev-card">
+        <div class="lev-num">— 03 —</div>
+        <div class="lev-title">案例驱动获客</div>
+        <div class="lev-desc">用真实数据说话，让结果自证，让信任前置。</div>
+      </div>
+      <div class="lev-card">
+        <div class="lev-num">— 04 —</div>
+        <div class="lev-title">线上引流线下转化</div>
+        <div class="lev-desc">流量在线上完成吸引，价值在线下完成兑现。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <div class="footer-line"></div>
+  <div class="footer-text">AI陪跑 <span class="gold">·</span> 让每个实体店都会用AI获客</div>
+  <div class="footer-sub">— ESCORT · EVERY STORE · EVERY DAY —</div>
+  <div class="footer-meta">20-DAY DELIVERY · CINEMATIC EDUCATION</div>
+</footer>
+
+<script>
+// 背景图加载
+document.querySelectorAll('.bg-layer').forEach(el=>{
+  const seed = el.dataset.bg;
+  const img = new Image();
+  img.src = `https://picsum.photos/seed/${seed}/1920/1080`;
+  img.onload = ()=>{
+    el.style.backgroundImage = `url(https://picsum.photos/seed/${seed}/1920/1080)`;
+    el.style.transition = 'opacity 1.2s ease';
+    el.style.opacity = '1';
+  };
+  el.style.opacity = '0';
+});
+
+// 鼠标跟随
+const glow = document.getElementById('cursorGlow');
+const dot = document.getElementById('cursorDot');
+let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2;
+let glowX = mouseX, glowY = mouseY;
+
+document.addEventListener('mousemove',e=>{
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  dot.style.left = mouseX + 'px';
+  dot.style.top = mouseY + 'px';
+});
+
+function animateGlow(){
+  glowX += (mouseX - glowX) * 0.12;
+  glowY += (mouseY - glowY) * 0.12;
+  glow.style.left = glowX + 'px';
+  glow.style.top = glowY + 'px';
+  requestAnimationFrame(animateGlow);
+}
+animateGlow();
+
+// 滚动进度
+const progressBar = document.getElementById('progressBar');
+window.addEventListener('scroll',()=>{
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  progressBar.style.width = pct + '%';
+});
+
+// 视差背景
+const bgLayers = document.querySelectorAll('.bg-layer');
+window.addEventListener('scroll',()=>{
+  const scrollY = window.pageYOffset;
+  bgLayers.forEach((el,i)=>{
+    const rect = el.parentElement.getBoundingClientRect();
+    if(rect.bottom > 0 && rect.top < window.innerHeight){
+      const offset = (rect.top) * 0.3;
+      el.style.transform = `translateY(${offset}px) scale(1.08)`;
+    }
+  });
+},{passive:true});
+
+// IntersectionObserver
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+},{threshold:0.15});
+
+document.querySelectorAll('.reveal,.reveal-stagger').forEach(el=>observer.observe(el));
+
+// Timeline 单独观察
+const timelineItems = document.querySelectorAll('.timeline-item');
+const tlObserver = new IntersectionObserver((entries)=>{
+  entries.forEach((entry,i)=>{
+    if(entry.isIntersecting){
+      const idx = Array.from(timelineItems).indexOf(entry.target);
+      setTimeout(()=>{
+        entry.target.classList.add('visible');
+      }, idx * 100);
+      tlObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:0.2});
+timelineItems.forEach(el=>tlObserver.observe(el));
+
+// 隐藏鼠标光标在移动设备
+if('ontouchstart' in window){
+  glow.style.display='none';
+  dot.style.display='none';
+  document.body.style.cursor='auto';
+}
+</script>
+
+</body>
+</html>

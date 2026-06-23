@@ -4,22 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI陪跑 · 20天客户交付清单 — 风格选择</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#f8f8f8;font-family:'Noto Sans SC',sans-serif;color:#333;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
-.wrap{max-width:600px;width:100%;text-align:center}
-h1{font-size:28px;font-weight:500;margin-bottom:8px}
-.sub{color:#888;font-size:14px;margin-bottom:40px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-a.card{display:block;padding:32px 20px;border-radius:16px;text-decoration:none;color:#fff;font-size:15px;font-weight:500;letter-spacing:1px;transition:transform .2s,box-shadow .2s}
-a.card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.15)}
-a.card span{display:block;font-size:12px;font-weight:300;margin-top:6px;opacity:.8}
-.c1{background:linear-gradient(135deg,#1a1714,#2a2218);color:#c8aa82}
-.c2{background:linear-gradient(135deg,#f5f5f5,#e8e8e8);color:#333}
-.c3{background:linear-gradient(135deg,#0a0e27,#1a1040);color:#a5b4fc}
-.c4{background:linear-gradient(135deg,#2d6a4f,#40916c);color:#d8f3dc}
-@media(max-width:480px){.cards{grid-template-columns:1fr}h1{font-size:22px}}
+body{background:#111;font-family:'Noto Sans SC',sans-serif;color:#eee;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+.wrap{max-width:700px;width:100%;text-align:center}
+h1{font-size:26px;font-weight:400;letter-spacing:2px;margin-bottom:6px}
+.sub{color:#777;font-size:13px;margin-bottom:48px;letter-spacing:1px}
+.cards{display:grid;gap:16px}
+a.card{display:flex;align-items:center;gap:20px;padding:24px 28px;border-radius:14px;text-decoration:none;transition:transform .25s,box-shadow .25s;border:1px solid rgba(255,255,255,.06)}
+a.card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+a.card .num{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;opacity:.3;min-width:48px;text-align:left}
+a.card .info{text-align:left}
+a.card .name{font-size:16px;font-weight:500;letter-spacing:1px}
+a.card .desc{font-size:12px;margin-top:4px;opacity:.5;letter-spacing:.5px}
+/* 杂志风 */
+.c1{background:linear-gradient(135deg,#1a1610,#2a2218)}
+.c1 .name{color:#c8a878}
+.c1 .num{color:#c8a878}
+/* 电影感 */
+.c2{background:linear-gradient(135deg,#080808,#15120e)}
+.c2 .name{color:#d4a853}
+.c2 .num{color:#d4a853}
+/* 日式极简 */
+.c3{background:linear-gradient(135deg,#0a0f0a,#111a11)}
+.c3 .name{color:#7fb069}
+.c3 .num{color:#7fb069}
+@media(max-width:480px){h1{font-size:20px}.cards{gap:12px}a.card{padding:18px 20px}}
 </style>
 </head>
 <body>
@@ -27,10 +38,18 @@ a.card span{display:block;font-size:12px;font-weight:300;margin-top:6px;opacity:
   <h1>AI陪跑 · 20天客户交付清单</h1>
   <p class="sub">选择一个风格版本</p>
   <div class="cards">
-    <a class="card c1" href="dark-gold.html">暗金东方<span>琥珀色点缀 · 高级感</span></a>
-    <a class="card c2" href="white.html">白色简约<span>蓝灰配色 · 商务清爽</span></a>
-    <a class="card c3" href="tech.html">蓝紫科技<span>霓虹渐变 · 科技公司</span></a>
-    <a class="card c4" href="green.html">绿色清新<span>森林绿 · 自然健康</span></a>
+    <a class="card c1" href="magazine.html">
+      <div class="num">01</div>
+      <div class="info"><div class="name">杂志编辑风</div><div class="desc">不对称排版 · 大字标题 · 视差滚动 · picsum背景图</div></div>
+    </a>
+    <a class="card c2" href="cinema.html">
+      <div class="num">02</div>
+      <div class="info"><div class="name">暗黑电影感</div><div class="desc">全屏Hero · 戏剧光影 · 时间线布局 · 鼠标微光</div></div>
+    </a>
+    <a class="card c3" href="zen.html">
+      <div class="num">03</div>
+      <div class="info"><div class="name">日式极简</div><div class="desc">禅意留白 · 极慢动画 · 水墨纹理 · 呼吸感</div></div>
+    </a>
   </div>
 </div>
 </body>

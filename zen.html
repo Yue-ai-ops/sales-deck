@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI陪跑 · 20天客户交付清单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400&family=Noto+Serif+SC:wght@200;300&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:#ffffff;
+    color:#1a1a1a;
+    font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;
+    font-weight:300;
+    line-height:1.9;
+    letter-spacing:0.04em;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  .container{
+    max-width:700px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    background:#ffffff;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background-image:url('https://picsum.photos/seed/zen/1920/1080');
+    background-size:cover;
+    background-position:center;
+    filter:grayscale(1) contrast(0.85);
+    opacity:0.5;
+    z-index:0;
+  }
+  .hero-mask{
+    position:absolute;inset:0;
+    background:rgba(255,255,255,0.82);
+    z-index:1;
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding:0 32px;
+    max-width:680px;
+  }
+  .hero h1{
+    font-family:'Noto Serif SC',serif;
+    font-weight:200;
+    font-size:clamp(1.75rem,4vw,2.75rem);
+    letter-spacing:0.18em;
+    color:#1a1a1a;
+    line-height:1.7;
+    margin-bottom:36px;
+  }
+  .hero-line{
+    width:36px;
+    height:1px;
+    background:#2d5016;
+    margin:0 auto 36px;
+  }
+  .hero p{
+    font-size:0.95rem;
+    color:#4a4a4a;
+    letter-spacing:0.1em;
+    line-height:2.1;
+    font-weight:300;
+  }
+
+  /* 通用 section */
+  section{
+    padding:120px 0;
+  }
+  .section-label{
+    font-family:'Noto Serif SC',serif;
+    font-weight:300;
+    font-size:0.8rem;
+    letter-spacing:0.4em;
+    color:#2d5016;
+    text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  .section-title{
+    font-family:'Noto Serif SC',serif;
+    font-weight:200;
+    font-size:clamp(1.5rem,3.5vw,2rem);
+    letter-spacing:0.14em;
+    color:#1a1a1a;
+    margin-bottom:64px;
+    line-height:1.6;
+  }
+
+  /* 阶段卡片 */
+  .phase{
+    margin-bottom:96px;
+  }
+  .phase:last-child{margin-bottom:0;}
+  .phase-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    padding-bottom:18px;
+    border-bottom:1px solid #ececec;
+    margin-bottom:32px;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .phase-name{
+    font-family:'Noto Serif SC',serif;
+    font-weight:300;
+    font-size:1.35rem;
+    letter-spacing:0.12em;
+    color:#1a1a1a;
+  }
+  .phase-time{
+    font-size:0.78rem;
+    color:#2d5016;
+    letter-spacing:0.18em;
+    font-weight:400;
+  }
+  .phase-desc{
+    font-size:0.92rem;
+    color:#4a4a4a;
+    line-height:2.1;
+    margin-bottom:28px;
+    letter-spacing:0.04em;
+  }
+  .phase-can{
+    font-size:0.88rem;
+    color:#1a1a1a;
+    letter-spacing:0.06em;
+    padding-left:18px;
+    border-left:1px solid #2d5016;
+    line-height:2;
+  }
+  .phase-can .label{
+    color:#2d5016;
+    font-weight:400;
+    letter-spacing:0.1em;
+  }
+
+  /* 指标卡片 */
+  .metrics{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:#ececec;
+    border:1px solid #ececec;
+  }
+  .metric{
+    background:#ffffff;
+    padding:44px 28px;
+    text-align:center;
+  }
+  .metric-num{
+    font-family:'Noto Serif SC',serif;
+    font-weight:200;
+    font-size:1.75rem;
+    color:#2d5016;
+    letter-spacing:0.08em;
+    margin-bottom:12px;
+    line-height:1.2;
+  }
+  .metric-label{
+    font-size:0.82rem;
+    color:#1a1a1a;
+    letter-spacing:0.12em;
+    line-height:1.6;
+  }
+
+  /* 交付物列表 */
+  .deliver-list{
+    list-style:none;
+  }
+  .deliver-item{
+    display:flex;
+    align-items:baseline;
+    padding:22px 0;
+    border-bottom:1px solid #ececec;
+    gap:24px;
+  }
+  .deliver-item:first-child{border-top:1px solid #ececec;}
+  .deliver-no{
+    font-family:'Noto Serif SC',serif;
+    font-weight:300;
+    color:#2d5016;
+    font-size:0.9rem;
+    min-width:24px;
+    letter-spacing:0.05em;
+  }
+  .deliver-name{
+    font-size:0.92rem;
+    color:#1a1a1a;
+    letter-spacing:0.06em;
+    min-width:180px;
+    flex-shrink:0;
+    font-weight:400;
+  }
+  .deliver-desc{
+    font-size:0.85rem;
+    color:#888;
+    letter-spacing:0.04em;
+    text-align:right;
+    flex:1;
+    line-height:1.8;
+  }
+
+  /* 定价 */
+  .pricing{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:#ececec;
+    border:1px solid #ececec;
+  }
+  .price-card{
+    background:#ffffff;
+    padding:48px 24px;
+    text-align:center;
+    transition:background 0.6s ease;
+  }
+  .price-card:hover{background:#fafafa;}
+  .price-name{
+    font-family:'Noto Serif SC',serif;
+    font-weight:300;
+    font-size:1rem;
+    color:#1a1a1a;
+    letter-spacing:0.2em;
+    margin-bottom:28px;
+  }
+  .price-val{
+    font-family:'Noto Serif SC',serif;
+    font-weight:200;
+    font-size:1.75rem;
+    color:#2d5016;
+    letter-spacing:0.05em;
+  }
+
+  /* 杠杆卡片 */
+  .levers{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:#ececec;
+    border:1px solid #ececec;
+  }
+  .lever{
+    background:#ffffff;
+    padding:44px 32px;
+    transition:background 0.6s ease;
+  }
+  .lever:hover{background:#fafafa;}
+  .lever-title{
+    font-family:'Noto Serif SC',serif;
+    font-weight:300;
+    font-size:1.05rem;
+    color:#1a1a1a;
+    letter-spacing:0.1em;
+    margin-bottom:14px;
+  }
+  .lever-desc{
+    font-size:0.85rem;
+    color:#888;
+    letter-spacing:0.04em;
+    line-height:1.9;
+  }
+
+  /* 页脚 */
+  footer{
+    padding:100px 0 80px;
+    text-align:center;
+    border-top:1px solid #ececec;
+  }
+  .footer-line{
+    width:24px;
+    height:1px;
+    background:#2d5016;
+    margin:0 auto 32px;
+  }
+  .footer-text{
+    font-family:'Noto Serif SC',serif;
+    font-weight:300;
+    font-size:0.92rem;
+    color:#1a1a1a;
+    letter-spacing:0.22em;
+    line-height:2;
+  }
+
+  /* 动画 */
+  .fade-in{
+    opacity:0;
+    transform:translateY(8px);
+    transition:opacity 1.5s ease, transform 1.5s ease;
+  }
+  .fade-in.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* 移动端 */
+  @media (max-width:640px){
+    .container{padding:0 22px;}
+    section{padding:80px 0;}
+    .section-title{margin-bottom:44px;font-size:1.4rem;}
+    .phase{margin-bottom:64px;}
+    .deliver-item{
+      flex-direction:column;
+      gap:6px;
+      align-items:flex-start;
+    }
+    .deliver-desc{text-align:left;}
+    .deliver-name{min-width:auto;}
+    .metrics{grid-template-columns:1fr;}
+    .pricing{grid-template-columns:1fr;}
+    .levers{grid-template-columns:1fr;}
+    .hero h1{letter-spacing:0.12em;}
+    .phase-head{flex-direction:column;align-items:flex-start;gap:6px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-mask"></div>
+  <div class="hero-inner fade-in">
+    <h1>AI陪跑 · 20天客户交付清单</h1>
+    <div class="hero-line"></div>
+    <p>客户20天内能学会什么、能得到什么，一目了然。</p>
+  </div>
+</header>
+
+<!-- 四个阶段 -->
+<section>
+  <div class="container">
+    <div class="section-label fade-in">PHASES · 01 — 04</div>
+    <h2 class="section-title fade-in">四个阶段，循序渐进</h2>
+
+    <div class="phase fade-in">
+      <div class="phase-head">
+        <div class="phase-name">一、账号基建</div>
+        <div class="phase-time">第 1 — 3 天 交付</div>
+      </div>
+      <p class="phase-desc">抖音蓝V认证 / 团购套餐设计 3—6 档 / 账号主页装修 / 基础数据录入。</p>
+      <div class="phase-can"><span class="label">客户能做到 ——</span> 知道团购怎么定价上架。</div>
+    </div>
+
+    <div class="phase fade-in">
+      <div class="phase-head">
+        <div class="phase-name">二、内容生产</div>
+        <div class="phase-time">第 1 — 10 天 教会 · 11 — 20 天 独立执行</div>
+      </div>
+      <p class="phase-desc">20天选题排期表 / 14种钩子话术 / 拍摄SOP / AI脚本生成 / 标签策略。</p>
+      <div class="phase-can"><span class="label">客户能做到 ——</span> 每天15分钟独立完成一条短视频。</div>
+    </div>
+
+    <div class="phase fade-in">
+      <div class="phase-head">
+        <div class="phase-name">三、获客转化</div>
+        <div class="phase-time">第 7 — 14 天 逐步教会</div>
+      </div>
+      <p class="phase-desc">线上引流路径 / 到店接待SOP / 朋友圈运营 / 数据记录模板。</p>
+      <div class="phase-can"><span class="label">客户能做到 ——</span> 知道怎么把人约到店升单。</div>
+    </div>
+
+    <div class="phase fade-in">
+      <div class="phase-head">
+        <div class="phase-name">四、AI工具上手</div>
+        <div class="phase-time">贯穿 20 天</div>
+      </div>
+      <p class="phase-desc">开拍 APP / MiMo 豆包 / 水印相机 / 数据表格。</p>
+      <div class="phase-can"><span class="label">客户能做到 ——</span> 不依赖任何人独立完成全流程。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 五、独立能力验证 -->
+<section style="background:#fafafa;">
+  <div class="container">
+    <div class="section-label fade-in">VALIDATION · 05</div>
+    <h2 class="section-title fade-in">20天后，独立能力验证</h2>
+    <div class="metrics fade-in">
+      <div class="metric">
+        <div class="metric-num">≥ 3 条</div>
+        <div class="metric-label">内容输出 / 每周</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">≥ 300</div>
+        <div class="metric-label">自然播放</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">≥ 3 条</div>
+        <div class="metric-label">咨询</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">≥ 1 单</div>
+        <div class="metric-label">团购核销</div>
+      </div>
+      <div class="metric" style="grid-column:1 / -1;">
+        <div class="metric-num">能自己复盘</div>
+        <div class="metric-label">独立完成数据复盘与下一周计划</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 六、交付物清单 -->
+<section>
+  <div class="container">
+    <div class="section-label fade-in">DELIVERABLES · 06</div>
+    <h2 class="section-title fade-in">交付物清单</h2>
+    <ul class="deliver-list fade-in">
+      <li class="deliver-item">
+        <span class="deliver-no">01</span>
+        <span class="deliver-name">蓝V认证 + 团购上架</span>
+        <span class="deliver-desc">账号资质就绪，套餐正式上线</span>
+      </li>
+      <li class="deliver-item">
+        <span class="deliver-no">02</span>
+        <span class="deliver-name">20天选题排期表</span>
+        <span class="deliver-desc">每日选题方向与发布节奏</span>
+      </li>
+      <li class="deliver-item">
+        <span class="deliver-no">03</span>
+        <span class="deliver-name">14种钩子话术库</span>
+        <span class="deliver-desc">覆盖开场、悬念、转化场景</span>
+      </li>
+      <li class="deliver-item">
+        <span class="deliver-no">04</span>
+        <span class="deliver-name">拍摄SOP</span>
+        <span class="deliver-desc">从设备到成片的标准流程</span>
+      </li>
+      <li class="deliver-item">
+        <span class="deliver-no">05</span>
+        <span class="deliver-name">接待SOP + 升单话术</span>
+        <span class="deliver-desc">到店接待与转化路径</span>
+      </li>
+      <li class="deliver-item">
+        <span class="deliver-no">06</span>
+        <span class="deliver-name">每日数据记录模板</span>
+        <span class="deliver-desc">关键指标一目了然</span>
+      </li>
+      <li class="deliver-item">
+        <span class="deliver-no">07</span>
+        <span class="deliver-name">AI工具使用指南</span>
+        <span class="deliver-desc">开拍 / 豆包 / 水印相机</span>
+      </li>
+      <li class="deliver-item">
+        <span class="deliver-no">08</span>
+        <span class="deliver-name">2次复盘通话</span>
+        <span class="deliver-desc">中期一次，结案一次</span>
+      </li>
+      <li class="deliver-item">
+        <span class="deliver-no">09</span>
+        <span class="deliver-name">20天独立能力评估报告</span>
+        <span class="deliver-desc">能力雷达与后续建议</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 七、定价参考 -->
+<section style="background:#fafafa;">
+  <div class="container">
+    <div class="section-label fade-in">PRICING · 07</div>
+    <h2 class="section-title fade-in">定价参考</h2>
+    <div class="pricing fade-in">
+      <div class="price-card">
+        <div class="price-name">基础版</div>
+        <div class="price-val">¥？</div>
+      </div>
+      <div class="price-card">
+        <div class="price-name">标准版</div>
+        <div class="price-val">¥？</div>
+      </div>
+      <div class="price-card">
+        <div class="price-name">旗舰版</div>
+        <div class="price-val">¥？</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 八、我们的杠杆 -->
+<section>
+  <div class="container">
+    <div class="section-label fade-in">LEVERAGE · 08</div>
+    <h2 class="section-title fade-in">我们的杠杆</h2>
+    <div class="levers fade-in">
+      <div class="lever">
+        <div class="lever-title">AI工具降人工</div>
+        <div class="lever-desc">把重复劳动交给工具，人专注决策。</div>
+      </div>
+      <div class="lever">
+        <div class="lever-title">SOP标准化</div>
+        <div class="lever-desc">每一步都有模板，复制比创意更重要。</div>
+      </div>
+      <div class="lever">
+        <div class="lever-title">案例驱动获客</div>
+        <div class="lever-desc">用结果说话，让案例自己找客户。</div>
+      </div>
+      <div class="lever">
+        <div class="lever-title">线上引流线下转化</div>
+        <div class="lever-desc">流量到店，闭环才成立。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer>
+  <div class="footer-line"></div>
+  <p class="footer-text">AI陪跑 · 让每个实体店都会用AI获客</p>
+</footer>
+
+<script>
+  // 极慢淡入动画
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Hero 立即触发
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.querySelectorAll('.hero .fade-in').forEach(el => el.classList.add('visible'));
+    }, 100);
+  });
+</script>
+
+</body>
+</html>
